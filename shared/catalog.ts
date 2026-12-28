@@ -297,6 +297,74 @@ export function validateCatalogDocument(doc: unknown): ValidationResult {
   };
 }
 
+export interface DistributionBadge {
+  key: string;
+  label: string;
+  kind: 'windows' | 'android' | 'web' | 'esp32' | 'other';
+}
+
+export function getDistributionBadges(
+  item: CatalogItem,
+  locale: Locale
+): DistributionBadge[] {
+  const badges: DistributionBadge[] = [];
+  const seen = new Set<string>();
+
+  const push = (key: string, label: string, kind: DistributionBadge['kind']) => {
+    if (seen.has(key)) return;
+    seen.add(key);
+    badges.push({ key, label, kind });
+  };
+
+  for (const rel of item.platforms) {
+    const verSuffix = rel.version ? ` v${rel.version}` : '';
+
+    if (rel.platform === 'windows') {
+      const hasSetup = rel.downloads.some((d) => d.packageType === 'installer' && d.url);
+      const hasPortable = rel.downloads.some((d) => d.packageType === 'portable' && d.url);
+      const hasExt = rel.downloads.some((d) => d.packageType === 'extension' && d.url);
+
+      if (hasSetup) {
+        push('win-setup', `Setup Windows${verSuffix}`, 'windows');
+      }
+      if (hasPortable) {
+        push('win-portable', `Portable Windows${verSuffix}`, 'windows');
+      }
+      if (hasExt) {
+        push(
+          'win-ext',
+          locale === 'tr' ? 'Tarayıcı Eklentisi' : 'Browser Extension',
+          'other'
+        );
+      }
+      if (!hasSetup && !hasPortable && !hasExt) {
+        push(
+          'win-pending',
+          locale === 'tr' ? `Windows${verSuffix} (Yakında)` : `Windows${verSuffix} (Soon)`,
+          'windows'
+        );
+      }
+    } else if (rel.platform === 'android') {
+      const hasApk = rel.downloads.some((d) => Boolean(d.url));
+      push(
+        'android',
+        hasApk
+          ? `Android${verSuffix}`
+          : locale === 'tr'
+            ? `Android${verSuffix} (Yakında)`
+            : `Android${verSuffix} (Soon)`,
+        'android'
+      );
+    } else if (rel.platform === 'web') {
+      push('web', 'Website', 'web');
+    } else if (rel.platform === 'esp32') {
+      push('esp32', `ESP32${verSuffix}`, 'esp32');
+    }
+  }
+
+  return badges;
+}
+
 export function formatBytes(bytes: number | null, locale: Locale): string {
   if (bytes === null || bytes === undefined || Number.isNaN(bytes)) {
     return locale === 'tr' ? 'Belirtilmedi' : 'Not specified';

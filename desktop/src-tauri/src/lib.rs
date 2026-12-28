@@ -15,6 +15,7 @@ pub struct DownloadRequest {
     pub file_name: String,
     pub url: String,
     pub expected_sha256: Option<String>,
+    pub save_to_desktop: Option<bool>,
 }
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -130,10 +131,16 @@ async fn download_and_verify_package(req: DownloadRequest) -> Result<DownloadOut
         .map_err(|e| format!("Failed to flush staged file: {e}"))?;
     drop(file);
 
-    let target_path = launcher_data_dir()
-        .join("apps")
-        .join(&req.app_id)
-        .join(safe_file_name);
+    let target_path = if req.save_to_desktop.unwrap_or(false) {
+        dirs::desktop_dir()
+            .unwrap_or_else(|| launcher_data_dir().join("apps").join(&req.app_id))
+            .join(safe_file_name)
+    } else {
+        launcher_data_dir()
+            .join("apps")
+            .join(&req.app_id)
+            .join(safe_file_name)
+    };
 
     let verified_sha256 = apply_verified_package(
         &staged_path,

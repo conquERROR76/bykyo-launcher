@@ -226,10 +226,25 @@ export function buildPlatformsFromRelease(
   const channel = detectChannel(release.tag_name, release.prerelease);
   const platforms: PlatformRelease[] = [];
 
+  const preferredOrder: Record<PackageType, number> = {
+    installer: 0,
+    portable: 1,
+    apk: 2,
+    firmware: 3,
+    archive: 4,
+    extension: 5,
+  };
+
   for (const [platformId, bucket] of grouped.entries()) {
+    bucket.downloads.sort(
+      (a, b) => preferredOrder[a.packageType] - preferredOrder[b.packageType]
+    );
     const existing = existingPlatforms?.find((p) => p.platform === platformId);
-    const primarySize = bucket.downloads[0]?.sizeBytes ?? null;
-    const version = bucket.versions[0] ?? normalizeVersionTag(release.tag_name);
+    const primaryDownload = bucket.downloads[0];
+    const primarySize = primaryDownload?.sizeBytes ?? null;
+    const version = primaryDownload?.fileName
+      ? extractAssetVersion(primaryDownload.fileName, release.tag_name)
+      : normalizeVersionTag(release.tag_name);
 
     platforms.push({
       platform: platformId,
@@ -303,6 +318,7 @@ export function mergeGitHubPublicReleases(
       languages: ['tr', 'en'],
       repoUrl: repo.html_url,
       githubRepo: repo.full_name,
+      iconUrl: `https://raw.githubusercontent.com/${repo.full_name}/${repo.default_branch ?? 'main'}/docs/images/logo.png`,
       screenshots: [],
       platforms: livePlatforms,
     };

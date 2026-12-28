@@ -152,6 +152,7 @@
         },
         "repoUrl": { "type": ["string", "null"] },
         "githubRepo": { "type": ["string", "null"] },
+        "iconUrl": { "type": ["string", "null"] },
         "screenshots": {
           "type": "array",
           "items": { "$ref": "#/$defs/screenshot" }

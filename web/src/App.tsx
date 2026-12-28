@@ -27,6 +27,7 @@ import {
   filterCatalogItems,
   formatBytes,
   formatReleaseDate,
+  getDistributionBadges,
   resolveAppAction,
   validateCatalogDocument,
 } from '@shared/catalog';
@@ -51,6 +52,7 @@ import {
 } from './runtime';
 import { AppDetailView } from './components/AppDetailView';
 import { AboutView } from './components/AboutView';
+import { AppIcon } from './components/AppIcon';
 
 type Screen =
   | 'explore'
@@ -97,6 +99,12 @@ export default function App() {
   const [scanningInstalled, setScanningInstalled] = useState<boolean>(false);
   const [busyAppId, setBusyAppId] = useState<string | null>(null);
   const [notice, setNotice] = useState<StatusNotice | null>(null);
+  const [installChoiceModal, setInstallChoiceModal] = useState<{
+    item: CatalogItem;
+    version: string | null;
+    setup: DownloadSource;
+    portable: DownloadSource;
+  } | null>(null);
 
   const t = TRANSLATIONS[locale];
 
@@ -253,7 +261,8 @@ export default function App() {
   const handleDownload = async (
     item: CatalogItem,
     source: DownloadSource,
-    version: string | null
+    version: string | null,
+    saveToDesktop: boolean = source.packageType === 'portable'
   ) => {
     if (!source.url) return;
     setBusyAppId(item.id);
@@ -266,11 +275,16 @@ export default function App() {
         fileName: source.fileName ?? `${item.id}.bin`,
         url: source.url,
         expectedSha256: source.sha256,
+        saveToDesktop,
       });
 
       setNotice({
         tone: 'success',
-        message: `${item.name} — ${t.states.verifiedReady} ${outcome.installedPath}`,
+        message: saveToDesktop
+          ? locale === 'tr'
+            ? `${item.name} — Portable doğrulandı ve Masaüstüne kaydedildi: ${outcome.installedPath}`
+            : `${item.name} — Portable verified and saved to Desktop: ${outcome.installedPath}`
+          : `${item.name} — ${t.states.verifiedReady} ${outcome.installedPath}`,
       });
 
       if (catalog && isTauriRuntime()) {
@@ -287,6 +301,28 @@ export default function App() {
     } finally {
       setBusyAppId(null);
     }
+  };
+
+  const handlePrimaryDownloadClick = (
+    item: CatalogItem,
+    fallbackSource: DownloadSource,
+    version: string | null
+  ) => {
+    const release = item.platforms.find((p) => p.platform === devicePlatform);
+    if (devicePlatform === 'windows' && release) {
+      const setup = release.downloads.find((d) => d.packageType === 'installer' && d.url);
+      const portable = release.downloads.find((d) => d.packageType === 'portable' && d.url);
+      if (setup && portable) {
+        setInstallChoiceModal({ item, version, setup, portable });
+        return;
+      }
+    }
+    void handleDownload(
+      item,
+      fallbackSource,
+      version,
+      fallbackSource.packageType === 'portable'
+    );
   };
 
   const handleLaunch = async (record: InstalledAppRecord) => {
@@ -336,7 +372,7 @@ export default function App() {
           disabled={isBusy}
           onClick={(e) => {
             e.stopPropagation();
-            void handleDownload(item, action.primaryDownload!, action.latestVersion);
+            handlePrimaryDownloadClick(item, action.primaryDownload!, action.latestVersion);
           }}
         >
           <RefreshCw size={14} />
@@ -353,7 +389,7 @@ export default function App() {
           disabled={isBusy}
           onClick={(e) => {
             e.stopPropagation();
-            void handleDownload(item, action.primaryDownload!, action.latestVersion);
+            handlePrimaryDownloadClick(item, action.primaryDownload!, action.latestVersion);
           }}
         >
           <Download size={14} />
@@ -768,12 +804,16 @@ export default function App() {
                   const action = resolveAppAction(item, devicePlatform, installedMap);
                   const release = action.targetPlatform ?? item.platforms[0];
 
+                  const badges = getDistributionBadges(item, locale);
+
                   return (
                     <article
                       key={item.id}
                       className="app-row"
                       onClick={() => setSelectedItemId(item.id)}
                     >
+                      <AppIcon name={item.name} iconUrl={item.iconUrl} size={52} />
+
                       <div className="app-row-main">
                         <div className="app-row-title-line">
                           <h2 className="app-name">{item.name}</h2>
@@ -784,10 +824,20 @@ export default function App() {
                         </div>
                         <p className="app-summary">{item.summary[locale]}</p>
                         <div className="platform-pills">
-                          {item.platforms.map((p) => (
-                            <span key={p.platform} className="pill">
-                              {t.platforms[p.platform]}
-                              {p.version ? ` v${p.version}` : ''}
+                          {badges.map((badge) => (
+                            <span
+                              key={badge.key}
+                              className={`pill ${
+                                badge.kind === 'android'
+                                  ? 'android'
+                                  : badge.kind === 'web'
+                                    ? 'web'
+                                    : badge.kind === 'windows'
+                                      ? 'win'
+                                      : ''
+                              }`}
+                            >
+                              {badge.label}
                             </span>
                           ))}
                         </div>
@@ -824,6 +874,88 @@ export default function App() {
           </>
         )}
       </main>
+
+      {/* Setup vs Portable Choice Modal */}
+      {installChoiceModal && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setInstallChoiceModal(null)}
+        >
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+              <AppIcon
+                name={installChoiceModal.item.name}
+                iconUrl={installChoiceModal.item.iconUrl}
+                size={44}
+              />
+              <div>
+                <h3 style={{ margin: 0, fontSize: 16 }}>
+                  {installChoiceModal.item.name}
+                </h3>
+                <p className="app-summary" style={{ marginTop: 2 }}>
+                  {locale === 'tr'
+                    ? 'Hangi Windows paketini indirmek istersin?'
+                    : 'Which Windows package would you like to download?'}
+                </p>
+              </div>
+            </div>
+
+            <div className="modal-options">
+              <button
+                type="button"
+                className="modal-option-btn"
+                onClick={() => {
+                  const chosen = installChoiceModal;
+                  setInstallChoiceModal(null);
+                  void handleDownload(chosen.item, chosen.setup, chosen.version, false);
+                }}
+              >
+                <strong>
+                  {locale === 'tr' ? 'Setup (Kurulum)' : 'Setup (Installer)'}
+                </strong>
+                <span>
+                  {locale === 'tr'
+                    ? `Standart kurulum paketi (${formatBytes(installChoiceModal.setup.sizeBytes, locale)})`
+                    : `Standard installer (${formatBytes(installChoiceModal.setup.sizeBytes, locale)})`}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                className="modal-option-btn"
+                onClick={() => {
+                  const chosen = installChoiceModal;
+                  setInstallChoiceModal(null);
+                  void handleDownload(chosen.item, chosen.portable, chosen.version, true);
+                }}
+              >
+                <strong>
+                  {locale === 'tr'
+                    ? 'Portable (Masaüstüne)'
+                    : 'Portable (To Desktop)'}
+                </strong>
+                <span>
+                  {locale === 'tr'
+                    ? `Kurulumsuz; doğrulandıktan sonra doğrudan Masaüstüne gelir (${formatBytes(installChoiceModal.portable.sizeBytes, locale)})`
+                    : `No install; verified and saved straight to Desktop (${formatBytes(installChoiceModal.portable.sizeBytes, locale)})`}
+                </span>
+              </button>
+            </div>
+
+            <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+              <button
+                type="button"
+                className="btn btn-ghost"
+                onClick={() => setInstallChoiceModal(null)}
+              >
+                {locale === 'tr' ? 'Vazgeç' : 'Cancel'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Mobile Bottom Navigation */}
       <nav className="mobile-nav" aria-label="Mobil menü">

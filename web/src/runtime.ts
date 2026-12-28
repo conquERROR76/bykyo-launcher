@@ -55,6 +55,7 @@ export async function downloadAndVerify(params: {
   fileName: string;
   url: string;
   expectedSha256: string | null;
+  saveToDesktop?: boolean;
 }): Promise<DownloadOutcome> {
   if (!isTauriRuntime()) {
     window.open(params.url, '_blank', 'noopener,noreferrer');
@@ -73,6 +74,7 @@ export async function downloadAndVerify(params: {
       fileName: params.fileName,
       url: params.url,
       expectedSha256: params.expectedSha256,
+      saveToDesktop: Boolean(params.saveToDesktop),
     },
   });
 }

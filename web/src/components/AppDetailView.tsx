@@ -21,6 +21,7 @@ import type {
   PlatformId,
 } from '@shared/types';
 import { openExternalUrl } from '../runtime';
+import { AppIcon } from './AppIcon';
 
 interface AppDetailViewProps {
   item: CatalogItem;
@@ -30,7 +31,12 @@ interface AppDetailViewProps {
   installedMap: Record<string, InstalledAppRecord | undefined>;
   busyAppId: string | null;
   onBack: () => void;
-  onDownload: (item: CatalogItem, source: DownloadSource, version: string | null) => void;
+  onDownload: (
+    item: CatalogItem,
+    source: DownloadSource,
+    version: string | null,
+    saveToDesktop?: boolean
+  ) => void;
   onLaunch: (record: InstalledAppRecord) => void;
 }
 
@@ -79,15 +85,18 @@ export const AppDetailView: React.FC<AppDetailViewProps> = ({
 
       <section className="detail-card">
         <div className="detail-hero">
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxWidth: 680 }}>
-            <div className="app-row-title-line">
-              <h1 className="page-title">{item.name}</h1>
-              <span className="pill accent">{t.categories[item.category]}</span>
-              <span className="pill">{t.channels[activeRelease.channel]}</span>
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14, maxWidth: 680 }}>
+            <AppIcon name={item.name} iconUrl={item.iconUrl} size={60} />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <div className="app-row-title-line">
+                <h1 className="page-title">{item.name}</h1>
+                <span className="pill accent">{t.categories[item.category]}</span>
+                <span className="pill">{t.channels[activeRelease.channel]}</span>
+              </div>
+              <p className="page-subtitle" style={{ lineHeight: 1.55 }}>
+                {item.description[locale]}
+              </p>
             </div>
-            <p className="page-subtitle" style={{ lineHeight: 1.55 }}>
-              {item.description[locale]}
-            </p>
           </div>
 
           <div className="app-row-actions">
@@ -259,7 +268,15 @@ export const AppDetailView: React.FC<AppDetailViewProps> = ({
                     type="button"
                     className={hasUrl ? 'btn btn-primary' : 'btn btn-secondary'}
                     disabled={!hasUrl || isBusy}
-                    onClick={() => hasUrl && onDownload(item, dl, activeRelease.version)}
+                    onClick={() =>
+                      hasUrl &&
+                      onDownload(
+                        item,
+                        dl,
+                        activeRelease.version,
+                        dl.packageType === 'portable'
+                      )
+                    }
                   >
                     <Download size={14} />
                     {hasUrl ? t.actions.verifyAndDownload : t.actions.missingLink}

@@ -71,6 +71,7 @@ export interface CatalogItem {
   languages: Locale[];
   repoUrl: string | null;
   githubRepo: string | null;
+  iconUrl?: string | null;
   screenshots: ScreenshotItem[];
   platforms: PlatformRelease[];
 }

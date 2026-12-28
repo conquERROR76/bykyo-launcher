@@ -17,6 +17,7 @@
       "languages": ["tr", "en"],
       "repoUrl": "https://github.com/conquERROR76/clawd-desktop",
       "githubRepo": "conquERROR76/clawd-desktop",
+      "iconUrl": "https://raw.githubusercontent.com/conquERROR76/clawd-desktop/main/ani/bulut_001.png",
       "screenshots": [
         {
           "url": "https://raw.githubusercontent.com/conquERROR76/clawd-desktop/main/docs/images/desktop_preview.png",
@@ -97,6 +98,7 @@
       "languages": ["tr", "en"],
       "repoUrl": "https://github.com/conquERROR76/clawd-ekran",
       "githubRepo": "conquERROR76/clawd-ekran",
+      "iconUrl": "https://raw.githubusercontent.com/conquERROR76/clawd-ekran/main/assets/clawdpad_logo.png",
       "screenshots": [
         {
           "url": "https://raw.githubusercontent.com/conquERROR76/clawd-ekran/main/docs/images/studio_preview.png",
@@ -226,6 +228,7 @@
       "languages": ["tr", "en"],
       "repoUrl": "https://github.com/conquERROR76/SiteDock",
       "githubRepo": "conquERROR76/SiteDock",
+      "iconUrl": "https://raw.githubusercontent.com/conquERROR76/SiteDock/main/docs/images/logo.svg",
       "screenshots": [
         {
           "url": "https://raw.githubusercontent.com/conquERROR76/SiteDock/main/docs/images/windows-desktop.png",
@@ -353,6 +356,7 @@
       "languages": ["tr", "en"],
       "repoUrl": "https://github.com/conquERROR76/WireGrab",
       "githubRepo": "conquERROR76/WireGrab",
+      "iconUrl": "https://raw.githubusercontent.com/conquERROR76/WireGrab/main/src-tauri/icons/128x128@2x.png",
       "screenshots": [
         {
           "url": "https://raw.githubusercontent.com/conquERROR76/WireGrab/main/docs/images/desktop-ui.png",
@@ -491,6 +495,7 @@
       "languages": ["tr", "en"],
       "repoUrl": "https://github.com/conquERROR76/sieve",
       "githubRepo": "conquERROR76/sieve",
+      "iconUrl": "https://raw.githubusercontent.com/conquERROR76/sieve/main/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp",
       "screenshots": [
         {
           "url": "https://raw.githubusercontent.com/conquERROR76/sieve/main/docs/images/screen-home.png",
@@ -605,6 +610,7 @@
       "languages": ["tr", "en"],
       "repoUrl": "https://github.com/conquERROR76/Lumora",
       "githubRepo": "conquERROR76/Lumora",
+      "iconUrl": null,
       "screenshots": [
         {
           "url": "https://raw.githubusercontent.com/conquERROR76/Lumora/main/docs/images/dashboard.png",
@@ -679,6 +685,7 @@
       "languages": ["tr", "en"],
       "repoUrl": null,
       "githubRepo": null,
+      "iconUrl": null,
       "screenshots": [],
       "platforms": [
         {
