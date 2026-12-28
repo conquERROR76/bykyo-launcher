@@ -107,6 +107,7 @@
             }
           }
         },
+        "androidPackageName": { "type": ["string", "null"] },
         "downloads": {
           "type": "array",
           "items": { "$ref": "#/$defs/downloadSource" }

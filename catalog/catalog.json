@@ -323,6 +323,7 @@
             "en": "Android 8.0 or higher."
           },
           "windowsDetection": null,
+          "androidPackageName": "com.sitedock.app",
           "downloads": [
             {
               "id": "sitedock-android-apk",
@@ -462,6 +463,7 @@
             "en": "Android 8.0+ (arm64-v8a)."
           },
           "windowsDetection": null,
+          "androidPackageName": "com.wiregrab.sniffer",
           "downloads": [
             {
               "id": "wiregrab-android-apk",
@@ -577,6 +579,7 @@
             "en": "Android 9.0 or higher."
           },
           "windowsDetection": null,
+          "androidPackageName": "com.sieve.android",
           "downloads": [
             {
               "id": "sieve-android-apk",
@@ -652,6 +655,7 @@
             "en": "Android 9.0+ with AMOLED display recommended. No root required."
           },
           "windowsDetection": null,
+          "androidPackageName": "com.bykyo.lumora",
           "downloads": [
             {
               "id": "lumora-android-apk",
@@ -748,6 +752,7 @@
             "en": "Android 9.0+ with Vulkan-capable device."
           },
           "windowsDetection": null,
+          "androidPackageName": "com.anatolia.rally",
           "downloads": [
             {
               "id": "rally-android-pending",

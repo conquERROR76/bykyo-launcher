@@ -259,6 +259,7 @@ export function buildPlatformsFromRelease(
           : existing?.changelog ?? { tr: [], en: [] },
       requirements: existing?.requirements ?? null,
       windowsDetection: existing?.windowsDetection ?? null,
+      androidPackageName: existing?.androidPackageName ?? null,
       downloads: bucket.downloads,
     });
   }

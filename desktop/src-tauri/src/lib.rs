@@ -53,6 +53,10 @@ fn default_windows_search_roots() -> Vec<PathBuf> {
     let mut roots = Vec::new();
     roots.push(launcher_data_dir().join("apps"));
 
+    if let Some(desktop) = dirs::desktop_dir() {
+        roots.push(desktop);
+    }
+
     if let Some(local) = dirs::data_local_dir() {
         roots.push(local.join("Programs"));
         roots.push(local);

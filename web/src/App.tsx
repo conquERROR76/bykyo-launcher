@@ -46,9 +46,9 @@ import type {
 import {
   detectDefaultDevicePlatform,
   downloadAndVerify,
-  isTauriRuntime,
+  isNativeRuntime,
   launchApp,
-  scanInstalledWindowsApps,
+  scanInstalledApps,
 } from './runtime';
 import { AppDetailView } from './components/AppDetailView';
 import { AboutView } from './components/AboutView';
@@ -189,10 +189,10 @@ export default function App() {
   }, []);
 
   const rescanInstalled = async (items: CatalogItem[]) => {
-    if (!isTauriRuntime()) return;
+    if (!isNativeRuntime()) return;
     setScanningInstalled(true);
     try {
-      const records = await scanInstalledWindowsApps(items);
+      const records = await scanInstalledApps(items);
       const next: Record<string, InstalledAppRecord> = {};
       for (const rec of records) {
         next[rec.appId] = rec;
@@ -209,9 +209,14 @@ export default function App() {
   };
 
   useEffect(() => {
-    if (catalog) {
+    if (!catalog) return;
+    void rescanInstalled(catalog.items);
+
+    const onFocus = () => {
       void rescanInstalled(catalog.items);
-    }
+    };
+    window.addEventListener('focus', onFocus);
+    return () => window.removeEventListener('focus', onFocus);
   }, [catalog]);
 
   const effectiveCategory = useMemo(() => {
@@ -287,7 +292,7 @@ export default function App() {
           : `${item.name} — ${t.states.verifiedReady} ${outcome.installedPath}`,
       });
 
-      if (catalog && isTauriRuntime()) {
+      if (catalog && isNativeRuntime()) {
         await rescanInstalled(catalog.items);
       }
     } catch (err) {
@@ -674,7 +679,7 @@ export default function App() {
                   <RefreshCw size={14} />
                   {t.actions.refreshCatalog}
                 </button>
-                {isTauriRuntime() && catalog && (
+                {isNativeRuntime() && catalog && (
                   <button
                     type="button"
                     className="btn btn-secondary"

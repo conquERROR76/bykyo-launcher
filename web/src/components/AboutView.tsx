@@ -1,7 +1,7 @@
 import React from 'react';
 import { Coffee, MessageSquarePlus, ShieldCheck } from 'lucide-react';
 import type { Translations } from '@shared/i18n';
-import { isTauriRuntime, openExternalUrl } from '../runtime';
+import { isAndroidNativeRuntime, isTauriRuntime, openExternalUrl } from '../runtime';
 
 interface AboutViewProps {
   t: Translations;
@@ -13,6 +13,7 @@ const GITHUB_ISSUES_URL = 'https://github.com/conquERROR76/bykyo-launcher/issues
 
 export const AboutView: React.FC<AboutViewProps> = ({ t, catalogGeneratedAt }) => {
   const desktopRuntime = isTauriRuntime();
+  const androidRuntime = isAndroidNativeRuntime();
 
   return (
     <div className="detail-panel">
@@ -46,7 +47,11 @@ export const AboutView: React.FC<AboutViewProps> = ({ t, catalogGeneratedAt }) =
           <div className="metric-box">
             <div className="metric-label">{t.about.runtimeLabel}</div>
             <div className="metric-value">
-              {desktopRuntime ? t.about.runtimeDesktop : t.about.runtimeWeb}
+              {androidRuntime
+                ? 'Android (Tauri v2 + Kotlin)'
+                : desktopRuntime
+                  ? t.about.runtimeDesktop
+                  : t.about.runtimeWeb}
             </div>
           </div>
           <div className="metric-box">

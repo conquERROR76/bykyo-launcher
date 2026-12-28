@@ -53,6 +53,7 @@ export interface PlatformRelease {
   changelog: LocalizedList;
   requirements: LocalizedText | null;
   windowsDetection: WindowsDetectionRule | null;
+  androidPackageName?: string | null;
   downloads: DownloadSource[];
 }
 
@@ -87,7 +88,7 @@ export interface InstalledAppRecord {
   platform: DevicePlatform;
   installedVersion: string | null;
   executablePath: string | null;
-  installSource: 'managed' | 'registry' | 'filesystem';
+  installSource: 'managed' | 'registry' | 'filesystem' | 'android_pm';
 }
 
 export type AppActionKind =

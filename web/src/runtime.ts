@@ -6,17 +6,74 @@ export interface DownloadOutcome {
   installedPath: string;
 }
 
+interface BykyoAndroidBridge {
+  getInstalledApps(rulesJson: string): string;
+  launchApp(packageName: string): boolean;
+  openExternalUrl(url: string): boolean;
+  downloadAndInstallApk(
+    requestId: string,
+    appId: string,
+    fileName: string,
+    url: string,
+    expectedSha256: string
+  ): void;
+}
+
 declare global {
   interface Window {
     __TAURI_INTERNALS__?: unknown;
+    BykyoAndroid?: BykyoAndroidBridge;
+    __bykyoAndroidCallback?: (requestId: string, payloadJson: string) => void;
   }
+}
+
+const pendingAndroidCallbacks = new Map<
+  string,
+  { resolve: (value: DownloadOutcome) => void; reject: (err: Error) => void }
+>();
+
+if (typeof window !== 'undefined') {
+  window.__bykyoAndroidCallback = (requestId: string, payloadJson: string) => {
+    const handler = pendingAndroidCallbacks.get(requestId);
+    if (!handler) return;
+    pendingAndroidCallbacks.delete(requestId);
+    try {
+      const data = JSON.parse(payloadJson) as {
+        ok: boolean;
+        appId: string;
+        verifiedSha256?: string;
+        installedPath?: string;
+        error?: string;
+      };
+      if (data.ok) {
+        handler.resolve({
+          appId: data.appId,
+          verifiedSha256: data.verifiedSha256 ?? '',
+          installedPath: data.installedPath ?? '',
+        });
+      } else {
+        handler.reject(new Error(data.error ?? 'Android APK install failed.'));
+      }
+    } catch (err) {
+      handler.reject(err instanceof Error ? err : new Error(String(err)));
+    }
+  };
+}
+
+export function isAndroidNativeRuntime(): boolean {
+  return typeof window !== 'undefined' && typeof window.BykyoAndroid !== 'undefined';
 }
 
 export function isTauriRuntime(): boolean {
   return typeof window !== 'undefined' && typeof window.__TAURI_INTERNALS__ !== 'undefined';
 }
 
+export function isNativeRuntime(): boolean {
+  return isTauriRuntime() || isAndroidNativeRuntime();
+}
+
 export function detectDefaultDevicePlatform(): DevicePlatform {
+  if (isAndroidNativeRuntime()) return 'android';
   if (typeof navigator === 'undefined') return 'windows';
   const ua = navigator.userAgent.toLowerCase();
   if (ua.includes('android') || ua.includes('mobile')) {
@@ -25,9 +82,29 @@ export function detectDefaultDevicePlatform(): DevicePlatform {
   return 'windows';
 }
 
-export async function scanInstalledWindowsApps(
+export async function scanInstalledApps(
   items: CatalogItem[]
 ): Promise<InstalledAppRecord[]> {
+  if (isAndroidNativeRuntime()) {
+    const androidRules = items
+      .map((item) => {
+        const android = item.platforms.find((p) => p.platform === 'android');
+        if (!android?.androidPackageName) return null;
+        return {
+          appId: item.id,
+          packageName: android.androidPackageName,
+        };
+      })
+      .filter((r): r is NonNullable<typeof r> => r !== null);
+
+    try {
+      const raw = window.BykyoAndroid!.getInstalledApps(JSON.stringify(androidRules));
+      return JSON.parse(raw) as InstalledAppRecord[];
+    } catch {
+      return [];
+    }
+  }
+
   if (!isTauriRuntime()) {
     return [];
   }
@@ -57,6 +134,20 @@ export async function downloadAndVerify(params: {
   expectedSha256: string | null;
   saveToDesktop?: boolean;
 }): Promise<DownloadOutcome> {
+  if (isAndroidNativeRuntime()) {
+    return new Promise<DownloadOutcome>((resolve, reject) => {
+      const requestId = `apk_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+      pendingAndroidCallbacks.set(requestId, { resolve, reject });
+      window.BykyoAndroid!.downloadAndInstallApk(
+        requestId,
+        params.appId,
+        params.fileName,
+        params.url,
+        params.expectedSha256 ?? ''
+      );
+    });
+  }
+
   if (!isTauriRuntime()) {
     window.open(params.url, '_blank', 'noopener,noreferrer');
     return {
@@ -80,12 +171,24 @@ export async function downloadAndVerify(params: {
 }
 
 export async function launchApp(executablePath: string): Promise<void> {
+  if (isAndroidNativeRuntime()) {
+    const launched = window.BykyoAndroid!.launchApp(executablePath);
+    if (!launched) {
+      throw new Error(`Could not launch Android package: ${executablePath}`);
+    }
+    return;
+  }
+
   if (!isTauriRuntime()) return;
   const { invoke } = await import('@tauri-apps/api/core');
   await invoke('launch_installed_app', { executablePath });
 }
 
 export async function openExternalUrl(url: string): Promise<void> {
+  if (isAndroidNativeRuntime()) {
+    window.BykyoAndroid!.openExternalUrl(url);
+    return;
+  }
   if (isTauriRuntime()) {
     const { invoke } = await import('@tauri-apps/api/core');
     await invoke('open_external_url', { url });
