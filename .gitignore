@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+web/dist/
+desktop/src-tauri/target/
+updater/target/
+desktop/src-tauri/gen/android/app/build/
+desktop/src-tauri/gen/android/.gradle/
+desktop/src-tauri/gen/android/build/
+desktop/src-tauri/gen/android/app/src/main/jniLibs/
+desktop/src-tauri/gen/android/app/src/main/assets/
+
+# Release binaries (uploaded to GitHub Releases)
+release/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>bykyo. launcher — 5 Yelpaze + kyo. Karşılaştırması</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+      color: var(--foreground, #f5f5f7);
+    }
+    .row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .card {
+      background: var(--card, #18181d);
+      border: 1px solid var(--border, #27272f);
+      border-radius: var(--radius, 12px);
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+    .card.highlight {
+      border-color: rgba(255, 221, 0, 0.45);
+    }
+    .stage {
+      width: 100%;
+      background: #0d0d0f;
+      border: 1px solid #27272f;
+      border-radius: 10px;
+      padding: 12px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .icon-lg {
+      width: 96px;
+      height: 96px;
+      display: block;
+    }
+    .minis {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .icon-md {
+      width: 34px;
+      height: 34px;
+      display: block;
+    }
+    .icon-sm {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+    .name {
+      font-size: 12.5px;
+      font-weight: 700;
+      margin: 0 0 2px;
+    }
+    .sub {
+      font-size: 11px;
+      line-height: 1.35;
+      color: var(--muted-foreground, #a1a1aa);
+      margin: 0;
+    }
+    .pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(255, 221, 0, 0.16);
+      color: #ffdd00;
+      margin-bottom: 4px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <div class="row">
+    <div class="card">
+      <div class="stage">
+        <img class="icon-lg" src="../yelpaze/y1_stacked_front.svg" alt="Y1" />
+        <div class="minis">
+          <img class="icon-md" src="../yelpaze/y1_stacked_front.svg" alt="Y1 34px" />
+          <img class="icon-sm" src="../yelpaze/y1_stacked_front.svg" alt="Y1 22px" />
+        </div>
+      </div>
+      <div>
+        <h3 class="name">Y1 · Dikey İstif</h3>
+        <p class="sub">Üst üste k / y / o + sarı nokta</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="stage">
+        <img class="icon-lg" src="../yelpaze/y2_rotated_spine.svg" alt="Y2" />
+        <div class="minis">
+          <img class="icon-md" src="../yelpaze/y2_rotated_spine.svg" alt="Y2 34px" />
+          <img class="icon-sm" src="../yelpaze/y2_rotated_spine.svg" alt="Y2 22px" />
+        </div>
+      </div>
+      <div>
+        <h3 class="name">Y2 · Omurga (-90°)</h3>
+        <p class="sub">Aşağıdan yukarıya kyo</p>
+      </div>
+    </div>
+
+    <div class="card highlight">
+      <div class="stage">
+        <img class="icon-lg" src="../yelpaze/y5_rotated_spine_down.svg" alt="Y5" />
+        <div class="minis">
+          <img class="icon-md" src="../yelpaze/y5_rotated_spine_down.svg" alt="Y5 34px" />
+          <img class="icon-sm" src="../yelpaze/y5_rotated_spine_down.svg" alt="Y5 22px" />
+        </div>
+      </div>
+      <div>
+        <span class="pill">Yeni</span>
+        <h3 class="name">Y5 · Omurga (+90°)</h3>
+        <p class="sub">Yukarıdan aşağıya kyo → sarı nokta</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="stage">
+        <img class="icon-lg" src="../yelpaze/y3_tab_letters.svg" alt="Y3" />
+        <div class="minis">
+          <img class="icon-md" src="../yelpaze/y3_tab_letters.svg" alt="Y3 34px" />
+          <img class="icon-sm" src="../yelpaze/y3_tab_letters.svg" alt="Y3 22px" />
+        </div>
+      </div>
+      <div>
+        <h3 class="name">Y3 · Sekmeler</h3>
+        <p class="sub">3 kartta k, y, o + sarı taban</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="stage">
+        <img class="icon-lg" src="../yelpaze/y4_horizontal_kyo.svg" alt="Y4" />
+        <div class="minis">
+          <img class="icon-md" src="../yelpaze/y4_horizontal_kyo.svg" alt="Y4 34px" />
+          <img class="icon-sm" src="../yelpaze/y4_horizontal_kyo.svg" alt="Y4 22px" />
+        </div>
+      </div>
+      <div>
+        <h3 class="name">Y4 · Yatay kyo.</h3>
+        <p class="sub">Sağ pivot, soldan sağa kyo.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

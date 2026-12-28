@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#16161C"/>
+      <stop offset="100%" stop-color="#0B0B0D"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#bg3)" stroke="#2A2A34" stroke-width="4"/>
+  <!-- Upper-left precision monolith slab (PC / Desktop) -->
+  <path d="M108 134 A26 26 0 0 1 134 108 H378 L286 200 H200 V286 L108 378 Z" fill="#F5F5F7"/>
+  <!-- Lower-right interlocking monolith slab (Mobile / Companion) -->
+  <path d="M404 378 A26 26 0 0 1 378 404 H134 L226 312 H312 V226 L404 134 Z" fill="#2A2A34"/>
+  <!-- Suspended yellow bykyo. core locked in the diagonal channel -->
+  <rect x="218" y="218" width="76" height="76" rx="16" fill="#FFDD00"/>
+  <!-- Subtle accent corner pip -->
+  <path d="M352 404 H378 A26 26 0 0 0 404 378 V352 L352 404 Z" fill="#F5F5F7" opacity="0.9"/>
+</svg>

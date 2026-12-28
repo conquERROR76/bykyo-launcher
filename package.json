@@ -1,0 +1,34 @@
+{
+  "name": "bykyo-launcher",
+  "private": true,
+  "version": "0.1.0",
+  "description": "bykyo. launcher — Clawd, oyunlar, uygulamalar ve yapay zekâ araçlarını PC ve telefonda tek katalogda toplar.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config web/vite.config.ts",
+    "build": "tsc --noEmit && vite build --config web/vite.config.ts",
+    "preview": "vite preview --config web/vite.config.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:rust": "cargo test --manifest-path desktop/src-tauri/Cargo.toml",
+    "test:all": "vitest run && cargo test --manifest-path desktop/src-tauri/Cargo.toml",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev --config desktop/src-tauri/tauri.conf.json",
+    "tauri:build": "tauri build --config desktop/src-tauri/tauri.conf.json"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.5.0",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.5.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0",
+    "vitest": "^3.1.4"
+  }
+}

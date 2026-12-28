@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#17171D"/>
+      <stop offset="100%" stop-color="#0A0A0C"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#bg4)" stroke="#2A2A34" stroke-width="4"/>
+  <!-- 4 precision optical aperture blades spiraling around the yellow core -->
+  <!-- Top blade -->
+  <path d="M120 120 H304 L268 184 H156 Z" fill="#F5F5F7"/>
+  <!-- Right blade -->
+  <path d="M392 120 V304 L328 268 V156 Z" fill="#32323D"/>
+  <!-- Bottom blade -->
+  <path d="M392 392 H208 L244 328 H356 Z" fill="#F5F5F7"/>
+  <!-- Left blade -->
+  <path d="M120 392 V208 L184 244 V356 Z" fill="#32323D"/>
+  <!-- Central chamfered bykyo. yellow ignition core -->
+  <path d="M226 206 H286 L306 226 V286 L286 306 H226 L206 286 V226 Z" fill="#FFDD00"/>
+  <rect x="242" y="242" width="28" height="28" rx="6" fill="#0D0D0F"/>
+</svg>

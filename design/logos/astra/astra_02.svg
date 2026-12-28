@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">bykyo. launcher — Makas</title>
+  <rect width="512" height="512" rx="112" fill="#FFDD00"/>
+  <path fill="#0D0D0F" d="M64 108H164L256 235 348 108H448L302 309H210Z"/>
+  <path fill="#0D0D0F" d="M209 334H303V352Q303 426 229 426H120V351H192Q209 351 209 334Z"/>
+  <path fill="#0D0D0F" d="M197 82H315L256 163Z"/>
+</svg>

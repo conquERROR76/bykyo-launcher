@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="#0D0D0F" stroke="#27272F" stroke-width="6"/>
+  <!-- İç yüzey -->
+  <rect x="106" y="106" width="300" height="300" rx="64" fill="#18181D"/>
+  <!-- Üst-sağ açık portal çerçevesi (kesintisiz tek path) -->
+  <path d="M256 106 H170 A64 64 0 0 0 106 170 V342 A64 64 0 0 0 170 406 H342 A64 64 0 0 0 406 342 V256" fill="none" stroke="#F5F5F7" stroke-width="28" stroke-linecap="round"/>
+  <!-- Sarı başlatma oku -->
+  <path d="M254 258 L374 138" stroke="#FFDD00" stroke-width="32" stroke-linecap="round"/>
+  <path d="M292 134 H378 V220" fill="none" stroke="#FFDD00" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Merkez kırık beyaz çekirdek -->
+  <circle cx="204" cy="308" r="34" fill="#F5F5F7"/>
+</svg>

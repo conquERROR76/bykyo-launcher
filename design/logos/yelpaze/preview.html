@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>bykyo. launcher — Yelpaze + kyo. Alternatifleri</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+      color: var(--foreground, #f5f5f7);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card, #18181d);
+      border: 1px solid var(--border, #27272f);
+      border-radius: var(--radius, 14px);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .stage {
+      background: #0d0d0f;
+      border: 1px solid #27272f;
+      border-radius: 12px;
+      padding: 18px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+    .icon-lg {
+      width: 116px;
+      height: 116px;
+      display: block;
+    }
+    .mini-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .icon-md {
+      width: 44px;
+      height: 44px;
+      display: block;
+    }
+    .icon-sm {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .name {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 221, 0, 0.14);
+      color: #ffdd00;
+    }
+    .desc {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--muted-foreground, #a1a1aa);
+    }
+  </style>
+</head>
+<body>
+  <div class="grid">
+    <div class="card">
+      <div class="stage">
+        <img class="icon-lg" src="../yelpaze/y1_stacked_front.svg" alt="Y1" />
+        <div class="mini-stack">
+          <img class="icon-md" src="../yelpaze/y1_stacked_front.svg" alt="Y1 44px" />
+          <img class="icon-sm" src="../yelpaze/y1_stacked_front.svg" alt="Y1 24px" />
+        </div>
+      </div>
+      <div>
+        <div class="title-row">
+          <h3 class="name">Y1 · Dikey İstif</h3>
+          <span class="tag">k / y / o ·</span>
+        </div>
+        <p class="desc">Ön kartta yukarıdan aşağıya <code>k / y / o</code> harfleri dizilir; en alttaki sarı nokta pivotla <code>kyo.</code> tamamlanır.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="stage">
+        <img class="icon-lg" src="../yelpaze/y2_rotated_spine.svg" alt="Y2" />
+        <div class="mini-stack">
+          <img class="icon-md" src="../yelpaze/y2_rotated_spine.svg" alt="Y2 44px" />
+          <img class="icon-sm" src="../yelpaze/y2_rotated_spine.svg" alt="Y2 24px" />
+        </div>
+      </div>
+      <div>
+        <div class="title-row">
+          <h3 class="name">Y2 · Pantone Omurga</h3>
+          <span class="tag">Endüstriyel</span>
+        </div>
+        <p class="desc">Orijinal <code>kyo</code> yazısı ön yaprağın omurgasına 90° dikey basılır; gerçek renk kartelası hissi verir.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="stage">
+        <img class="icon-lg" src="../yelpaze/y3_tab_letters.svg" alt="Y3" />
+        <div class="mini-stack">
+          <img class="icon-md" src="../yelpaze/y3_tab_letters.svg" alt="Y3 44px" />
+          <img class="icon-sm" src="../yelpaze/y3_tab_letters.svg" alt="Y3 24px" />
+        </div>
+      </div>
+      <div>
+        <div class="title-row">
+          <h3 class="name">Y3 · Kart Sekmeleri</h3>
+          <span class="tag">Katalog Hissi</span>
+        </div>
+        <p class="desc">Açılan 3 kartın uçlarına sırayla <code>k</code>, <code>y</code>, <code>o</code> yerleşir; 4. taban kartı sarı vurguyla destekler.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="stage">
+        <img class="icon-lg" src="../yelpaze/y4_horizontal_kyo.svg" alt="Y4" />
+        <div class="mini-stack">
+          <img class="icon-md" src="../yelpaze/y4_horizontal_kyo.svg" alt="Y4 44px" />
+          <img class="icon-sm" src="../yelpaze/y4_horizontal_kyo.svg" alt="Y4 24px" />
+        </div>
+      </div>
+      <div>
+        <div class="title-row">
+          <h3 class="name">Y4 · Yatay kyo. (Sağ Pivot)</h3>
+          <span class="tag">En Doğal Okuma</span>
+        </div>
+        <p class="desc">Pivot sağ alta alınır; ön yatay kart soldan sağa doğrudan <code>kyo</code> yazar ve sarı nokta pivota bağlanır.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

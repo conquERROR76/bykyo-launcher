@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#17171D"/>
+      <stop offset="100%" stop-color="#0B0B0D"/>
+    </linearGradient>
+    <linearGradient id="metal1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#D4D4DC"/>
+    </linearGradient>
+  </defs>
+  <!-- Anodized chassis -->
+  <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#bg1)" stroke="#2A2A34" stroke-width="4"/>
+  <rect x="34" y="34" width="444" height="444" rx="98" fill="none" stroke="#1E1E26" stroke-width="2"/>
+  <!-- Architectural Spine of K -->
+  <path d="M126 112 H186 V398 H126 Z" fill="url(#metal1)"/>
+  <!-- Precision chamfered upper kinetic blade -->
+  <path d="M214 252 L338 112 H406 L274 260 L214 260 Z" fill="url(#metal1)"/>
+  <!-- Split lower launch thruster in signature yellow -->
+  <path d="M236 280 H306 L406 398 H326 Z" fill="#FFDD00"/>
+  <!-- Micro precision notch / signature dot -->
+  <rect x="126" y="398" width="60" height="12" fill="#0D0D0F"/>
+  <rect x="366" y="112" width="40" height="10" fill="#FFDD00"/>
+</svg>

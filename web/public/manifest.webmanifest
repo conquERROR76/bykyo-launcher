@@ -1,0 +1,23 @@
+{
+  "name": "bykyo. launcher",
+  "short_name": "bykyo.",
+  "description": "Clawd, oyunlar, uygulamalar ve yapay zekâ araçlarını PC ve telefonda tek katalogda toplar.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0D0D0F",
+  "theme_color": "#0D0D0F",
+  "icons": [
+    {
+      "src": "/brand/bykyo_launcher_icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/bykyo_launcher_icon_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

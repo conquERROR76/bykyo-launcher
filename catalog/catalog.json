@@ -1,0 +1,763 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-28T04:30:00Z",
+  "items": [
+    {
+      "id": "clawd-desktop",
+      "name": "Clawd Desktop",
+      "category": "clawd",
+      "summary": {
+        "tr": "Windows masaüstünde ve Claude Code içinde yaşayan piksel maskotlar.",
+        "en": "Pixel mascots living on your Windows desktop and inside Claude Code."
+      },
+      "description": {
+        "tr": "Her Claude Code yazışması için görev çubuğunun üstünde yürüyen canlı piksel maskotlar, 20+ animasyon, proje temasına göre otomatik aksesuarlar ve tek tıkla Claude Code içi mod geçişi sunar.",
+        "en": "Live pixel mascots walking above your taskbar for each Claude Code session, with 20+ animations, automatic theme-based accessories, and one-click Claude Code in-editor mode switching."
+      },
+      "languages": ["tr", "en"],
+      "repoUrl": "https://github.com/conquERROR76/clawd-desktop",
+      "githubRepo": "conquERROR76/clawd-desktop",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/conquERROR76/clawd-desktop/main/docs/images/desktop_preview.png",
+          "caption": {
+            "tr": "Windows masaüstü önizlemesi",
+            "en": "Windows desktop preview"
+          },
+          "platform": "windows"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/conquERROR76/clawd-desktop/main/docs/images/animations_sheet.png",
+          "caption": {
+            "tr": "Piksel maskot animasyonları",
+            "en": "Pixel mascot animations"
+          },
+          "platform": "windows"
+        }
+      ],
+      "platforms": [
+        {
+          "platform": "windows",
+          "version": "1.0.0",
+          "channel": "stable",
+          "sizeBytes": 23570809,
+          "publishedAt": "2026-12-21T23:33:21Z",
+          "releaseUrl": "https://github.com/conquERROR76/clawd-desktop/releases/tag/v1",
+          "changelog": {
+            "tr": [
+              "Tek dosya taşınabilir Windows uygulaması (Python gerektirmez, kurulum sihirbazı dahil).",
+              "Claude Code içi mod (mod/clawd) ve tepsi menüsünden anında Mod / Masaüstü geçişi.",
+              "20+ animasyon, otomatik aksesuarlar ve isteğe bağlı Telegram bildirimleri."
+            ],
+            "en": [
+              "Single-file portable Windows application (no Python required, includes setup wizard).",
+              "Built-in Claude Code mode (mod/clawd) with instant tray switching between Mod and Desktop.",
+              "20+ animations, automatic accessories, and optional Telegram notifications."
+            ]
+          },
+          "requirements": {
+            "tr": "Windows 10 / 11 (64-bit). Ek çalışma zamanı gerektirmez.",
+            "en": "Windows 10 / 11 (64-bit). No additional runtime required."
+          },
+          "windowsDetection": {
+            "executableNames": ["Clawd_Desktop_v1_Windows.exe", "ClawdDesktop.exe"],
+            "registryDisplayNames": ["Clawd Desktop"],
+            "installFolderNames": ["Clawd Desktop", "clawd-desktop"]
+          },
+          "downloads": [
+            {
+              "id": "clawd-desktop-win-portable",
+              "label": {
+                "tr": "Windows Taşınabilir (.exe)",
+                "en": "Windows Portable (.exe)"
+              },
+              "packageType": "portable",
+              "fileName": "Clawd_Desktop_v1_Windows.exe",
+              "url": "https://github.com/conquERROR76/clawd-desktop/releases/download/v1/Clawd_Desktop_v1_Windows.exe",
+              "sizeBytes": 23570809,
+              "sha256": "02c63a7bb79845383c45c6ab1408406f8d80093c9421a29f811d9e51315a76fd",
+              "official": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clawd-pad",
+      "name": "ClawdPad",
+      "category": "clawd",
+      "summary": {
+        "tr": "ESP32 CYD akıllı masa ekranı ve Windows Studio eşlikçisi.",
+        "en": "ESP32 CYD smart desk display firmware and Windows Studio companion."
+      },
+      "description": {
+        "tr": "3D Vinyl Spotify oynatıcı, çoklu yapay zekâ kota takibi, 4 yönlü ekran modu, 4 seviyeli AI iş bitti uyarı önceliği ve T3 Code entegrasyonu içeren masaüstü ekran ekosistemi.",
+        "en": "Desk display ecosystem featuring a 3D Vinyl Spotify player, multi-AI quota tracking, 4-way screen orientation, 4-level AI completion alert priority, and T3 Code integration."
+      },
+      "languages": ["tr", "en"],
+      "repoUrl": "https://github.com/conquERROR76/clawd-ekran",
+      "githubRepo": "conquERROR76/clawd-ekran",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/conquERROR76/clawd-ekran/main/docs/images/studio_preview.png",
+          "caption": {
+            "tr": "ClawdPad Studio Windows arayüzü",
+            "en": "ClawdPad Studio Windows interface"
+          },
+          "platform": "windows"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/conquERROR76/clawd-ekran/main/docs/images/screens_showcase.png",
+          "caption": {
+            "tr": "ESP32 CYD ekran görünümleri",
+            "en": "ESP32 CYD screen layouts"
+          },
+          "platform": "esp32"
+        }
+      ],
+      "platforms": [
+        {
+          "platform": "windows",
+          "version": "1.2.0",
+          "channel": "stable",
+          "sizeBytes": 18336007,
+          "publishedAt": "2026-12-25T14:44:47Z",
+          "releaseUrl": "https://github.com/conquERROR76/clawd-ekran/releases/tag/v1.2",
+          "changelog": {
+            "tr": [
+              "4 yönlü ekran modu ve 41 pencere için özel dikey (240×320) tasarım.",
+              "Ana ekrandan üstten açılır Kontrol Merkezi ve 4 genel ekran teması.",
+              "T3 Code aktif yazışma takibi ve 4 seviyeli AI iş bitti uyarısı."
+            ],
+            "en": [
+              "4-way screen orientation with custom vertical (240x320) layouts for all 41 screens.",
+              "Top pull-down Control Center and 4 global display themes including bykyo theme.",
+              "T3 Code active session tracking and 4-level AI completion alerts."
+            ]
+          },
+          "requirements": {
+            "tr": "Windows 10 / 11 (64-bit). ESP32 CYD cihazı için USB veya Wi-Fi bağlantısı.",
+            "en": "Windows 10 / 11 (64-bit). USB or Wi-Fi connection for ESP32 CYD hardware."
+          },
+          "windowsDetection": {
+            "executableNames": ["ClawdPadStudio.exe", "ClawdPad_Studio.exe"],
+            "registryDisplayNames": ["ClawdPad Studio"],
+            "installFolderNames": ["ClawdPad Studio", "clawd-pad"]
+          },
+          "downloads": [
+            {
+              "id": "clawdpad-studio-win-zip",
+              "label": {
+                "tr": "ClawdPad Studio Windows Taşınabilir (.zip)",
+                "en": "ClawdPad Studio Windows Portable (.zip)"
+              },
+              "packageType": "portable",
+              "fileName": "ClawdPad_Studio_v1.2_Windows_Portable.zip",
+              "url": "https://github.com/conquERROR76/clawd-ekran/releases/download/v1.2/ClawdPad_Studio_v1.2_Windows_Portable.zip",
+              "sizeBytes": 18336007,
+              "sha256": "9dad6a38d4d07ab7374b7d1ce5e372f2ed1500a76e36c2ef26adb1fcef492b37",
+              "official": true
+            }
+          ]
+        },
+        {
+          "platform": "esp32",
+          "version": "1.2.0",
+          "channel": "stable",
+          "sizeBytes": 1310576,
+          "publishedAt": "2026-12-25T14:44:47Z",
+          "releaseUrl": "https://github.com/conquERROR76/clawd-ekran/releases/tag/v1.2",
+          "changelog": {
+            "tr": [
+              "CYD tek USB, CYD çift USB (2USB) ve ters renk paneli için ayrı .bin yazılımları."
+            ],
+            "en": [
+              "Dedicated .bin firmware builds for CYD single-USB, CYD 2USB, and inverted-color displays."
+            ]
+          },
+          "requirements": {
+            "tr": "ESP32-2432S028R (Cheap Yellow Display 2.8\").",
+            "en": "ESP32-2432S028R (Cheap Yellow Display 2.8\")."
+          },
+          "windowsDetection": null,
+          "downloads": [
+            {
+              "id": "clawdpad-fw-cyd",
+              "label": {
+                "tr": "CYD Standart Firmware (.bin)",
+                "en": "CYD Standard Firmware (.bin)"
+              },
+              "packageType": "firmware",
+              "fileName": "clawdpad_cyd_v1.2.bin",
+              "url": "https://github.com/conquERROR76/clawd-ekran/releases/download/v1.2/clawdpad_cyd_v1.2.bin",
+              "sizeBytes": 1310576,
+              "sha256": "af5fb51f8695b4f1c7c6a944a527d490a13022c1c54a9f1eba6d82c62bd688f6",
+              "official": true
+            },
+            {
+              "id": "clawdpad-fw-cyd2usb",
+              "label": {
+                "tr": "CYD 2USB Firmware (.bin)",
+                "en": "CYD 2USB Firmware (.bin)"
+              },
+              "packageType": "firmware",
+              "fileName": "clawdpad_cyd2usb_v1.2.bin",
+              "url": "https://github.com/conquERROR76/clawd-ekran/releases/download/v1.2/clawdpad_cyd2usb_v1.2.bin",
+              "sizeBytes": 1310480,
+              "sha256": "f3b4ba1b23138e9b5692482cc33745f13db18934fdbc4821ce14816f9919fcf9",
+              "official": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sitedock",
+      "name": "SiteDock",
+      "category": "apps",
+      "summary": {
+        "tr": "Windows ve Android için tarayıcı seçimli PWA / WebApp yöneticisi.",
+        "en": "Browser-selectable PWA and WebApp manager for Windows and Android."
+      },
+      "description": {
+        "tr": "Rust ve Tauri v2 ile geliştirilmiş, sevdiğiniz web sitelerini izole pencerelerde masaüstü ve mobil uygulama gibi yönetmenizi sağlayan hızlı WebApp yöneticisi.",
+        "en": "Fast WebApp manager built with Rust and Tauri v2 that lets you organize and launch web sites as isolated desktop and mobile apps with browser selection."
+      },
+      "languages": ["tr", "en"],
+      "repoUrl": "https://github.com/conquERROR76/SiteDock",
+      "githubRepo": "conquERROR76/SiteDock",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/conquERROR76/SiteDock/main/docs/images/windows-desktop.png",
+          "caption": {
+            "tr": "Windows masaüstü görünümü",
+            "en": "Windows desktop view"
+          },
+          "platform": "windows"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/conquERROR76/SiteDock/main/docs/images/android-mobile.png",
+          "caption": {
+            "tr": "Android mobil görünümü",
+            "en": "Android mobile view"
+          },
+          "platform": "android"
+        }
+      ],
+      "platforms": [
+        {
+          "platform": "windows",
+          "version": "0.2.0",
+          "channel": "stable",
+          "sizeBytes": 3862761,
+          "publishedAt": "2026-12-27T02:28:48Z",
+          "releaseUrl": "https://github.com/conquERROR76/SiteDock/releases/tag/v0.2.0",
+          "changelog": {
+            "tr": [
+              "Windows kurulum paketi (Setup) ve taşınabilir tek dosya (.exe) desteği.",
+              "Tarayıcı profili ve yerel katalog senkronizasyonu iyileştirmeleri."
+            ],
+            "en": [
+              "Windows installer (Setup) and standalone portable (.exe) builds.",
+              "Browser profile and local catalog sync improvements."
+            ]
+          },
+          "requirements": {
+            "tr": "Windows 10 / 11 (64-bit) ve WebView2.",
+            "en": "Windows 10 / 11 (64-bit) with WebView2."
+          },
+          "windowsDetection": {
+            "executableNames": ["SiteDock.exe"],
+            "registryDisplayNames": ["SiteDock"],
+            "installFolderNames": ["SiteDock", "sitedock"]
+          },
+          "downloads": [
+            {
+              "id": "sitedock-win-setup",
+              "label": {
+                "tr": "Windows Kurulum (x64 Setup)",
+                "en": "Windows Installer (x64 Setup)"
+              },
+              "packageType": "installer",
+              "fileName": "SiteDock-Setup-0.2.0-x64.exe",
+              "url": "https://github.com/conquERROR76/SiteDock/releases/download/v0.2.0/SiteDock-Setup-0.2.0-x64.exe",
+              "sizeBytes": 3862761,
+              "sha256": "49ef09fbedb5af376d41e2476ddeb7b94ded327cfbb2a4a3eff310fbdad62e55",
+              "official": true
+            },
+            {
+              "id": "sitedock-win-portable",
+              "label": {
+                "tr": "Windows Taşınabilir (.exe)",
+                "en": "Windows Portable (.exe)"
+              },
+              "packageType": "portable",
+              "fileName": "SiteDock.exe",
+              "url": "https://github.com/conquERROR76/SiteDock/releases/download/v0.2.0/SiteDock.exe",
+              "sizeBytes": 15202816,
+              "sha256": "d36c9e7f587cb3d9a382bc0e218e55ba3a2cbe4e0fdd4b36573ceca5e28984d3",
+              "official": true
+            }
+          ]
+        },
+        {
+          "platform": "android",
+          "version": "0.2.0",
+          "channel": "stable",
+          "sizeBytes": 36211871,
+          "publishedAt": "2026-12-27T02:28:48Z",
+          "releaseUrl": "https://github.com/conquERROR76/SiteDock/releases/tag/v0.2.0",
+          "changelog": {
+            "tr": [
+              "Android APK sürümü v0.2.0 yayınlandı."
+            ],
+            "en": [
+              "Android APK release v0.2.0 published."
+            ]
+          },
+          "requirements": {
+            "tr": "Android 8.0 ve üzeri.",
+            "en": "Android 8.0 or higher."
+          },
+          "windowsDetection": null,
+          "downloads": [
+            {
+              "id": "sitedock-android-apk",
+              "label": {
+                "tr": "Android APK",
+                "en": "Android APK"
+              },
+              "packageType": "apk",
+              "fileName": "SiteDock-0.2.0-android.apk",
+              "url": "https://github.com/conquERROR76/SiteDock/releases/download/v0.2.0/SiteDock-0.2.0-android.apk",
+              "sizeBytes": 36211871,
+              "sha256": "be71d59b4bcfd13ce47586ba9f5436ce4e5df38d85291a2703a7152a393ef0e6",
+              "official": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wiregrab",
+      "name": "WireGrab",
+      "category": "apps",
+      "summary": {
+        "tr": "Windows ve Android için çapraz platform ağ medya yakalayıcı ve indirici.",
+        "en": "Cross-platform network media sniffer and downloader for Windows and Android."
+      },
+      "description": {
+        "tr": "Rust + Tauri v2 tabanlı, tarayıcı eklentisi destekli, hızlı medya akışı yakalama ve indirme aracı.",
+        "en": "Rust + Tauri v2 media stream sniffer and downloader with companion browser extension support."
+      },
+      "languages": ["tr", "en"],
+      "repoUrl": "https://github.com/conquERROR76/WireGrab",
+      "githubRepo": "conquERROR76/WireGrab",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/conquERROR76/WireGrab/main/docs/images/desktop-ui.png",
+          "caption": {
+            "tr": "Windows masaüstü arayüzü",
+            "en": "Windows desktop UI"
+          },
+          "platform": "windows"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/conquERROR76/WireGrab/main/docs/images/mobile-ui.png",
+          "caption": {
+            "tr": "Android mobil arayüzü",
+            "en": "Android mobile UI"
+          },
+          "platform": "android"
+        }
+      ],
+      "platforms": [
+        {
+          "platform": "windows",
+          "version": "0.2.0",
+          "channel": "stable",
+          "sizeBytes": 3401612,
+          "publishedAt": "2026-12-27T02:31:39Z",
+          "releaseUrl": "https://github.com/conquERROR76/WireGrab/releases/tag/v0.2.0",
+          "changelog": {
+            "tr": [
+              "Windows kurulum paketi, taşınabilir .exe ve tarayıcı eklentisi paketi eklendi."
+            ],
+            "en": [
+              "Added Windows installer, portable .exe, and browser extension archive."
+            ]
+          },
+          "requirements": {
+            "tr": "Windows 10 / 11 (64-bit) ve WebView2.",
+            "en": "Windows 10 / 11 (64-bit) with WebView2."
+          },
+          "windowsDetection": {
+            "executableNames": ["WireGrab.exe", "WireGrab-Windows-x64.exe"],
+            "registryDisplayNames": ["WireGrab"],
+            "installFolderNames": ["WireGrab", "wiregrab"]
+          },
+          "downloads": [
+            {
+              "id": "wiregrab-win-setup",
+              "label": {
+                "tr": "Windows Kurulum (x64 Setup)",
+                "en": "Windows Installer (x64 Setup)"
+              },
+              "packageType": "installer",
+              "fileName": "WireGrab-Setup-0.2.0-x64.exe",
+              "url": "https://github.com/conquERROR76/WireGrab/releases/download/v0.2.0/WireGrab-Setup-0.2.0-x64.exe",
+              "sizeBytes": 3401612,
+              "sha256": "d08086689fdb4693ca5de9c43b7e0d21614e1f7e0b83eaf26dcae6e82e0f3047",
+              "official": true
+            },
+            {
+              "id": "wiregrab-win-portable",
+              "label": {
+                "tr": "Windows Taşınabilir (.exe)",
+                "en": "Windows Portable (.exe)"
+              },
+              "packageType": "portable",
+              "fileName": "WireGrab-Windows-x64.exe",
+              "url": "https://github.com/conquERROR76/WireGrab/releases/download/v0.2.0/WireGrab-Windows-x64.exe",
+              "sizeBytes": 14061568,
+              "sha256": "7ec73dcc1bcc95807624efdea20677aec6c8ca0cc971674909ac3d0ca145288c",
+              "official": true
+            },
+            {
+              "id": "wiregrab-browser-ext",
+              "label": {
+                "tr": "Tarayıcı Eklentisi (.zip)",
+                "en": "Browser Extension (.zip)"
+              },
+              "packageType": "extension",
+              "fileName": "WireGrab-Browser-Extension-v0.2.0.zip",
+              "url": "https://github.com/conquERROR76/WireGrab/releases/download/v0.2.0/WireGrab-Browser-Extension-v0.2.0.zip",
+              "sizeBytes": 107739,
+              "sha256": "3b23600c5f1a35ff1336dd882d033b73ae21221287c23b14c8afc3e3920991cc",
+              "official": true
+            }
+          ]
+        },
+        {
+          "platform": "android",
+          "version": "0.2.0",
+          "channel": "stable",
+          "sizeBytes": 17807446,
+          "publishedAt": "2026-12-27T02:31:39Z",
+          "releaseUrl": "https://github.com/conquERROR76/WireGrab/releases/tag/v0.2.0",
+          "changelog": {
+            "tr": [
+              "Android arm64 APK sürümü yayınlandı."
+            ],
+            "en": [
+              "Android arm64 APK release published."
+            ]
+          },
+          "requirements": {
+            "tr": "Android 8.0+ (arm64-v8a).",
+            "en": "Android 8.0+ (arm64-v8a)."
+          },
+          "windowsDetection": null,
+          "downloads": [
+            {
+              "id": "wiregrab-android-apk",
+              "label": {
+                "tr": "Android APK (arm64)",
+                "en": "Android APK (arm64)"
+              },
+              "packageType": "apk",
+              "fileName": "WireGrab-Android-arm64.apk",
+              "url": "https://github.com/conquERROR76/WireGrab/releases/download/v0.2.0/WireGrab-Android-arm64.apk",
+              "sizeBytes": 17807446,
+              "sha256": "3f987de98aa6a0dc8a3e1a23d8172f305df9882712404d93bec0e537f840111a",
+              "official": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sieve-nettools",
+      "name": "Sieve NetTools",
+      "category": "apps",
+      "summary": {
+        "tr": "Sürücüsüz, anti-cheat dostu yerel DPI ve şifreli DNS ağ geçidi.",
+        "en": "Driverless, anti-cheat friendly local DPI & encrypted DNS gateway."
+      },
+      "description": {
+        "tr": "Windows için Rust + Win32 Tray + WebView2 ile, Android için yerel ağ araçlarıyla tasarlanmış şifreli DNS ve ağ tanılama paketi. Windows ve Android farklı paket sürümlerine sahiptir.",
+        "en": "Encrypted DNS and network diagnostics suite built with Rust + Win32 Tray + WebView2 on Windows and native networking tools on Android. Windows and Android track independent package versions."
+      },
+      "languages": ["tr", "en"],
+      "repoUrl": "https://github.com/conquERROR76/sieve",
+      "githubRepo": "conquERROR76/sieve",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/conquERROR76/sieve/main/docs/images/screen-home.png",
+          "caption": {
+            "tr": "Sieve Windows ana ekranı",
+            "en": "Sieve Windows home screen"
+          },
+          "platform": "windows"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/conquERROR76/sieve/main/docs/images/mobile-nettools.jpg",
+          "caption": {
+            "tr": "Sieve NetTools Android ekranı",
+            "en": "Sieve NetTools Android screen"
+          },
+          "platform": "android"
+        }
+      ],
+      "platforms": [
+        {
+          "platform": "windows",
+          "version": "1.0.0",
+          "channel": "stable",
+          "sizeBytes": 6809671,
+          "publishedAt": "2026-12-27T19:35:59Z",
+          "releaseUrl": "https://github.com/conquERROR76/sieve/releases/tag/v1.0.3",
+          "changelog": {
+            "tr": [
+              "Sürücüsüz Windows kurulum paketi (SieveSetup-v1.0.0.exe).",
+              "Şifreli DNS ve anti-cheat uyumlu yerel ağ geçidi."
+            ],
+            "en": [
+              "Driverless Windows installer (SieveSetup-v1.0.0.exe).",
+              "Encrypted DNS and anti-cheat friendly local gateway."
+            ]
+          },
+          "requirements": {
+            "tr": "Windows 10 / 11 (64-bit). Kernel sürücüsü gerektirmez.",
+            "en": "Windows 10 / 11 (64-bit). No kernel driver required."
+          },
+          "windowsDetection": {
+            "executableNames": ["sieve.exe", "Sieve.exe"],
+            "registryDisplayNames": ["Sieve", "Sieve NetTools"],
+            "installFolderNames": ["Sieve", "sieve"]
+          },
+          "downloads": [
+            {
+              "id": "sieve-win-setup",
+              "label": {
+                "tr": "Windows Kurulum (.exe)",
+                "en": "Windows Installer (.exe)"
+              },
+              "packageType": "installer",
+              "fileName": "SieveSetup-v1.0.0.exe",
+              "url": "https://github.com/conquERROR76/sieve/releases/download/v1.0.3/SieveSetup-v1.0.0.exe",
+              "sizeBytes": 6809671,
+              "sha256": "58221850c4d4f8e9393299e11a516d779560bde7516336e100ee23c37cc80c26",
+              "official": true
+            }
+          ]
+        },
+        {
+          "platform": "android",
+          "version": "1.0.3",
+          "channel": "stable",
+          "sizeBytes": 23189425,
+          "publishedAt": "2026-12-27T19:35:59Z",
+          "releaseUrl": "https://github.com/conquERROR76/sieve/releases/tag/v1.0.3",
+          "changelog": {
+            "tr": [
+              "Android NetTools v1.0.3 APK ve SHA-256 doğrulama özeti."
+            ],
+            "en": [
+              "Android NetTools v1.0.3 APK with SHA-256 verification checksum."
+            ]
+          },
+          "requirements": {
+            "tr": "Android 9.0 ve üzeri.",
+            "en": "Android 9.0 or higher."
+          },
+          "windowsDetection": null,
+          "downloads": [
+            {
+              "id": "sieve-android-apk",
+              "label": {
+                "tr": "Android APK (v1.0.3)",
+                "en": "Android APK (v1.0.3)"
+              },
+              "packageType": "apk",
+              "fileName": "Sieve-NetTools-v1.0.3.apk",
+              "url": "https://github.com/conquERROR76/sieve/releases/download/v1.0.3/Sieve-NetTools-v1.0.3.apk",
+              "sizeBytes": 23189425,
+              "sha256": "1765b2f1978e45d343752c1999c6aed1ba09cfadcff543f826562b22f4c39a6c",
+              "official": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lumora",
+      "name": "Lumora",
+      "category": "apps",
+      "summary": {
+        "tr": "Rootsuz, marka profilli AMOLED bildirim ışığı uygulaması (Android).",
+        "en": "Rootless, brand-profiled AMOLED notification light app (Android)."
+      },
+      "description": {
+        "tr": "Bildirimlerine ışık kat. Android AMOLED ekranlarda uygulama bazlı renk ve ışık kuralları sunan rootsuz bildirim ışığı uygulaması.",
+        "en": "Light up your notifications. Rootless AMOLED notification light app for Android with per-app color and glow rules."
+      },
+      "languages": ["tr", "en"],
+      "repoUrl": "https://github.com/conquERROR76/Lumora",
+      "githubRepo": "conquERROR76/Lumora",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/conquERROR76/Lumora/main/docs/images/dashboard.png",
+          "caption": {
+            "tr": "Lumora kontrol paneli",
+            "en": "Lumora dashboard"
+          },
+          "platform": "android"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/conquERROR76/Lumora/main/docs/images/light-editor.png",
+          "caption": {
+            "tr": "Işık düzenleyici",
+            "en": "Light editor"
+          },
+          "platform": "android"
+        }
+      ],
+      "platforms": [
+        {
+          "platform": "android",
+          "version": "0.2.0-alpha",
+          "channel": "alpha",
+          "sizeBytes": 19209630,
+          "publishedAt": "2026-12-27T14:01:17Z",
+          "releaseUrl": "https://github.com/conquERROR76/Lumora/releases/tag/v0.2.0-alpha",
+          "changelog": {
+            "tr": [
+              "İlk genel alpha APK yayını (v0.2.0-alpha).",
+              "Uygulama kuralları, ışık düzenleyici ve AMOLED önizleme."
+            ],
+            "en": [
+              "First public alpha APK release (v0.2.0-alpha).",
+              "Per-app rules, light editor, and AMOLED preview."
+            ]
+          },
+          "requirements": {
+            "tr": "Android 9.0+ ve AMOLED ekran önerilir. Root gerektirmez.",
+            "en": "Android 9.0+ with AMOLED display recommended. No root required."
+          },
+          "windowsDetection": null,
+          "downloads": [
+            {
+              "id": "lumora-android-apk",
+              "label": {
+                "tr": "Android Alpha APK",
+                "en": "Android Alpha APK"
+              },
+              "packageType": "apk",
+              "fileName": "Lumora-v0.2.0-alpha-debug.apk",
+              "url": "https://github.com/conquERROR76/Lumora/releases/download/v0.2.0-alpha/Lumora-v0.2.0-alpha-debug.apk",
+              "sizeBytes": 19209630,
+              "sha256": "94a1a0b957cf6f6d515acee16d47e0b123cfb68d704384925d048d98d43db2fe",
+              "official": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rally-of-anatolia",
+      "name": "Rally of Anatolia",
+      "category": "games",
+      "summary": {
+        "tr": "Godot 4.8 ile geliştirilen, Türkçe/İngilizce kopilotlu ralli sürüş prototipi.",
+        "en": "Rally driving prototype built with Godot 4.8 featuring Turkish/English co-driver pace notes."
+      },
+      "description": {
+        "tr": "Kemer etabıyla başlayan, 8 oyuncuya kadar bölünmüş ekran, mobil gamepad sunucusu ve otomatik kopilot çağrıları sunan ralli sürüş keşif sürümü. Henüz herkese açık çevrimiçi indirme bağlantısı yayımlanmadı.",
+        "en": "Discovery rally driving build starting on the Kemer stage, supporting up to 8-player split screen, mobile gamepad server, and automatic co-driver calls. No public online download link has been published yet."
+      },
+      "languages": ["tr", "en"],
+      "repoUrl": null,
+      "githubRepo": null,
+      "screenshots": [],
+      "platforms": [
+        {
+          "platform": "windows",
+          "version": "0.2.0",
+          "channel": "prototype",
+          "sizeBytes": null,
+          "publishedAt": null,
+          "releaseUrl": null,
+          "changelog": {
+            "tr": [
+              "Keşif sürümü (0.2): Kemer etabı, otomatik kopilot çağrıları ve çoklu kamera açıları."
+            ],
+            "en": [
+              "Discovery build (0.2): Kemer stage, automatic co-driver pace notes, and multiple camera angles."
+            ]
+          },
+          "requirements": {
+            "tr": "Windows 10 / 11 (64-bit), Vulkan / Direct3D 12 destekli GPU.",
+            "en": "Windows 10 / 11 (64-bit) with Vulkan / Direct3D 12 capable GPU."
+          },
+          "windowsDetection": {
+            "executableNames": ["Rally of Anatolia 0.2.exe", "RallyOfAnatolia.exe"],
+            "registryDisplayNames": ["Rally of Anatolia"],
+            "installFolderNames": ["Rally of Anatolia"]
+          },
+          "downloads": [
+            {
+              "id": "rally-win-pending",
+              "label": {
+                "tr": "Windows Keşif Paketi (Henüz çevrimiçi yayımlanmadı)",
+                "en": "Windows Discovery Build (Not yet published online)"
+              },
+              "packageType": "portable",
+              "fileName": "Rally of Anatolia 0.2.exe",
+              "url": null,
+              "sizeBytes": null,
+              "sha256": null,
+              "official": true
+            }
+          ]
+        },
+        {
+          "platform": "android",
+          "version": "0.2.0",
+          "channel": "prototype",
+          "sizeBytes": null,
+          "publishedAt": null,
+          "releaseUrl": null,
+          "changelog": {
+            "tr": [
+              "Android test paketi (Anatolia-02.apk) yerel derleme aşamasında."
+            ],
+            "en": [
+              "Android test package (Anatolia-02.apk) currently in local build stage."
+            ]
+          },
+          "requirements": {
+            "tr": "Android 9.0+ ve Vulkan destekli cihaz.",
+            "en": "Android 9.0+ with Vulkan-capable device."
+          },
+          "windowsDetection": null,
+          "downloads": [
+            {
+              "id": "rally-android-pending",
+              "label": {
+                "tr": "Android Test APK (Henüz çevrimiçi yayımlanmadı)",
+                "en": "Android Test APK (Not yet published online)"
+              },
+              "packageType": "apk",
+              "fileName": "Anatolia-02.apk",
+              "url": null,
+              "sizeBytes": null,
+              "sha256": null,
+              "official": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
