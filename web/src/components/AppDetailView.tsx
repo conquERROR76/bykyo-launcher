@@ -20,8 +20,9 @@ import type {
   Locale,
   PlatformId,
 } from '@shared/types';
-import { openExternalUrl } from '../runtime';
+import { openExternalUrl, type DownloadProgressEvent } from '../runtime';
 import { AppIcon } from './AppIcon';
+import { DownloadProgressBar } from './DownloadProgressBar';
 
 interface AppDetailViewProps {
   item: CatalogItem;
@@ -30,6 +31,7 @@ interface AppDetailViewProps {
   devicePlatform: DevicePlatform;
   installedMap: Record<string, InstalledAppRecord | undefined>;
   busyAppId: string | null;
+  downloadProgress: DownloadProgressEvent | null;
   onBack: () => void;
   onDownload: (
     item: CatalogItem,
@@ -47,6 +49,7 @@ export const AppDetailView: React.FC<AppDetailViewProps> = ({
   devicePlatform,
   installedMap,
   busyAppId,
+  downloadProgress,
   onBack,
   onDownload,
   onLaunch,
@@ -85,9 +88,9 @@ export const AppDetailView: React.FC<AppDetailViewProps> = ({
 
       <section className="detail-card">
         <div className="detail-hero">
-          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14, maxWidth: 680 }}>
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14, maxWidth: 680, minWidth: 0, flex: '1 1 260px' }}>
             <AppIcon name={item.name} iconUrl={item.iconUrl} size={60} />
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, minWidth: 0, flex: 1 }}>
               <div className="app-row-title-line">
                 <h1 className="page-title">{item.name}</h1>
                 <span className="pill accent">{t.categories[item.category]}</span>
@@ -145,6 +148,10 @@ export const AppDetailView: React.FC<AppDetailViewProps> = ({
             )}
           </div>
         </div>
+
+        {downloadProgress && (
+          <DownloadProgressBar progress={downloadProgress} locale={locale} />
+        )}
 
         {action.kind === 'unsupported_platform' && (
           <div className="notice-box">
@@ -229,14 +236,27 @@ export const AppDetailView: React.FC<AppDetailViewProps> = ({
 
       <section className="detail-card">
         <h3 style={{ margin: 0, fontSize: 15 }}>{t.detail.downloads}</h3>
+        {downloadProgress && (
+          <DownloadProgressBar progress={downloadProgress} locale={locale} />
+        )}
         <div className="download-list">
           {activeRelease.downloads.map((dl) => {
             const hasUrl = Boolean(dl.url);
+            const isOtherPlatformOnMobile =
+              devicePlatform === 'android' && activeRelease.platform !== 'android';
+            const dlButtonLabel = !hasUrl
+              ? t.actions.missingLink
+              : isOtherPlatformOnMobile
+                ? locale === 'tr'
+                  ? 'Tarayıcıda İndir'
+                  : 'Download in Browser'
+                : t.actions.verifyAndDownload;
+
             return (
               <div key={dl.id} className="download-item">
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0 }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0, flex: '1 1 220px' }}>
                   <div className="app-row-title-line">
-                    <strong>{dl.label[locale]}</strong>
+                    <strong className="download-title">{dl.label[locale]}</strong>
                     {dl.official && (
                       <span className="pill ok">
                         <ShieldCheck size={12} />
@@ -279,7 +299,7 @@ export const AppDetailView: React.FC<AppDetailViewProps> = ({
                     }
                   >
                     <Download size={14} />
-                    {hasUrl ? t.actions.verifyAndDownload : t.actions.missingLink}
+                    {dlButtonLabel}
                   </button>
                 </div>
               </div>

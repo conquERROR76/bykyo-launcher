@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "bykyo. launcher",
+  "productName": "bykyo Launcher",
   "version": "0.1.0",
   "identifier": "dev.bykyo.launcher",
   "build": {
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "bykyo. launcher",
+        "title": "bykyo Launcher",
         "width": 1240,
         "height": 800,
         "minWidth": 390,

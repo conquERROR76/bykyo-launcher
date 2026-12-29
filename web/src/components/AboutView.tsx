@@ -28,11 +28,11 @@ export const AboutView: React.FC<AboutViewProps> = ({ t, catalogGeneratedAt }) =
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
           <img
             src="/brand/bykyo_launcher_icon.svg"
-            alt="bykyo. launcher"
+            alt="bykyo Launcher"
             style={{ height: 48, width: 48, borderRadius: 12 }}
           />
           <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-            <strong style={{ fontSize: 18, color: 'var(--text)' }}>bykyo. launcher</strong>
+            <strong style={{ fontSize: 18, color: 'var(--text)' }}>bykyo Launcher</strong>
             <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>
               GitHub Live Sync · conquERROR76
             </span>

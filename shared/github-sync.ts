@@ -377,9 +377,25 @@ export async function fetchLiveGitHubCatalog(
               },
             }
           );
-          if (!relRes.ok) return null;
-          const release = (await relRes.json()) as GitHubReleaseApi;
-          return { repo, release };
+          if (relRes.ok) {
+            const release = (await relRes.json()) as GitHubReleaseApi;
+            return { repo, release };
+          }
+          if (relRes.status === 404) {
+            const listRes = await fetchImpl(
+              `https://api.github.com/repos/${repo.full_name}/releases?per_page=1`,
+              {
+                headers: {
+                  Accept: 'application/vnd.github+json',
+                },
+              }
+            );
+            if (!listRes.ok) return null;
+            const list = (await listRes.json()) as GitHubReleaseApi[];
+            const first = list.find((r) => !r.draft);
+            return first ? { repo, release: first } : null;
+          }
+          return null;
         } catch {
           return null;
         }

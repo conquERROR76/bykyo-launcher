@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Compass,
   Bot,
@@ -49,10 +49,13 @@ import {
   isNativeRuntime,
   launchApp,
   scanInstalledApps,
+  subscribeDownloadProgress,
+  type DownloadProgressEvent,
 } from './runtime';
 import { AppDetailView } from './components/AppDetailView';
 import { AboutView } from './components/AboutView';
 import { AppIcon } from './components/AppIcon';
+import { DownloadProgressBar } from './components/DownloadProgressBar';
 
 type Screen =
   | 'explore'
@@ -77,7 +80,7 @@ const DEFAULT_FILTERS: CatalogFilters = {
   channel: 'all',
 };
 
-const CACHE_KEY = 'bykyo_launcher_github_cache_v1';
+const CACHE_KEY = 'bykyo_launcher_github_cache_v2';
 const CACHE_TTL_MS = 15 * 60 * 1000;
 
 export default function App() {
@@ -98,6 +101,9 @@ export default function App() {
   const [installedMap, setInstalledMap] = useState<Record<string, InstalledAppRecord>>({});
   const [scanningInstalled, setScanningInstalled] = useState<boolean>(false);
   const [busyAppId, setBusyAppId] = useState<string | null>(null);
+  const [downloadProgress, setDownloadProgress] = useState<Record<string, DownloadProgressEvent>>(
+    {}
+  );
   const [notice, setNotice] = useState<StatusNotice | null>(null);
   const [installChoiceModal, setInstallChoiceModal] = useState<{
     item: CatalogItem;
@@ -105,6 +111,64 @@ export default function App() {
     setup: DownloadSource;
     portable: DownloadSource;
   } | null>(null);
+
+  const navStateRef = useRef({
+    screen,
+    selectedItemId,
+    hasModal: false,
+  });
+  navStateRef.current = {
+    screen,
+    selectedItemId,
+    hasModal: installChoiceModal !== null,
+  };
+
+  useEffect(() => {
+    const unsubscribe = subscribeDownloadProgress((ev) => {
+      setDownloadProgress((prev) => ({
+        ...prev,
+        [ev.appId]: ev,
+      }));
+    });
+    return unsubscribe;
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    window.__bykyoHandleBack = () => {
+      const st = navStateRef.current;
+      if (st.hasModal) {
+        setInstallChoiceModal(null);
+        return true;
+      }
+      if (st.selectedItemId) {
+        setSelectedItemId(null);
+        return true;
+      }
+      if (st.screen !== 'explore') {
+        setScreen('explore');
+        return true;
+      }
+      return false;
+    };
+
+    const onPopState = () => {
+      const st = navStateRef.current;
+      if (st.hasModal) {
+        setInstallChoiceModal(null);
+      } else if (st.selectedItemId) {
+        setSelectedItemId(null);
+      } else if (st.screen !== 'explore') {
+        setScreen('explore');
+      }
+    };
+
+    window.addEventListener('popstate', onPopState);
+    return () => {
+      window.removeEventListener('popstate', onPopState);
+      delete window.__bykyoHandleBack;
+    };
+  }, []);
 
   const t = TRANSLATIONS[locale];
 
@@ -271,6 +335,16 @@ export default function App() {
   ) => {
     if (!source.url) return;
     setBusyAppId(item.id);
+    setDownloadProgress((prev) => ({
+      ...prev,
+      [item.id]: {
+        appId: item.id,
+        stage: 'downloading',
+        downloadedBytes: 0,
+        totalBytes: source.sizeBytes ?? -1,
+        percent: source.sizeBytes ? 0 : -1,
+      },
+    }));
     setNotice({ tone: 'info', message: `${item.name}: ${t.states.downloading}` });
 
     try {
@@ -305,6 +379,11 @@ export default function App() {
       });
     } finally {
       setBusyAppId(null);
+      setDownloadProgress((prev) => {
+        const next = { ...prev };
+        delete next[item.id];
+        return next;
+      });
     }
   };
 
@@ -342,9 +421,22 @@ export default function App() {
     }
   };
 
+  const handleOpenDetail = (itemId: string) => {
+    setSelectedItemId(itemId);
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      if (!isNativeRuntime()) {
+        window.history.pushState({ bykyoDetail: itemId }, '');
+      }
+    }
+  };
+
   const handleSelectScreen = (next: Screen) => {
     setScreen(next);
     setSelectedItemId(null);
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
   };
 
   const renderPrimaryButton = (item: CatalogItem) => {
@@ -422,7 +514,7 @@ export default function App() {
         className="btn btn-ghost"
         onClick={(e) => {
           e.stopPropagation();
-          setSelectedItemId(item.id);
+          handleOpenDetail(item.id);
         }}
       >
         {action.supportedPlatforms.map((p) => t.platforms[p]).join(' / ')}
@@ -439,13 +531,13 @@ export default function App() {
         <div className="brand-header">
           <img
             src="/brand/bykyo_launcher_icon.svg"
-            alt="bykyo. launcher"
+            alt="bykyo Launcher"
             style={{ width: 32, height: 32, borderRadius: 8, display: 'block' }}
           />
           <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.15 }}>
-            <strong style={{ fontSize: 14, color: 'var(--text)' }}>bykyo.</strong>
+            <strong style={{ fontSize: 14, color: 'var(--text)' }}>bykyo</strong>
             <span className="brand-suffix" style={{ fontSize: 11 }}>
-              launcher
+              Launcher
             </span>
           </div>
         </div>
@@ -582,15 +674,17 @@ export default function App() {
       <main className="main-area">
         {/* Mobile Header */}
         <header className="mobile-topbar">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
             <img
               src="/brand/bykyo_launcher_icon.svg"
-              alt="bykyo. launcher"
-              style={{ width: 28, height: 28, borderRadius: 7, display: 'block' }}
+              alt="bykyo Launcher"
+              style={{ width: 28, height: 28, borderRadius: 7, display: 'block', flexShrink: 0 }}
             />
-            <strong style={{ fontSize: 14 }}>bykyo. launcher</strong>
+            <strong style={{ fontSize: 15, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              bykyo Launcher
+            </strong>
           </div>
-          <div style={{ display: 'flex', gap: 6 }}>
+          <div style={{ display: 'flex', gap: 6, flexShrink: 0 }}>
             <button
               type="button"
               className="btn btn-ghost"
@@ -647,6 +741,7 @@ export default function App() {
             devicePlatform={devicePlatform}
             installedMap={installedMap}
             busyAppId={busyAppId}
+            downloadProgress={downloadProgress[selectedItem.id] ?? null}
             onBack={() => setSelectedItemId(null)}
             onDownload={handleDownload}
             onLaunch={handleLaunch}
@@ -810,12 +905,13 @@ export default function App() {
                   const release = action.targetPlatform ?? item.platforms[0];
 
                   const badges = getDistributionBadges(item, locale);
+                  const activeProgress = downloadProgress[item.id];
 
                   return (
                     <article
                       key={item.id}
                       className="app-row"
-                      onClick={() => setSelectedItemId(item.id)}
+                      onClick={() => handleOpenDetail(item.id)}
                     >
                       <AppIcon name={item.name} iconUrl={item.iconUrl} size={52} />
 
@@ -856,9 +952,13 @@ export default function App() {
                               {action.latestVersion ? `v${action.latestVersion}` : '—'}
                             </>
                           ) : (
-                            <span style={{ color: 'var(--text-muted)' }}>
-                              {t.actions.unsupported}
-                            </span>
+                            <>
+                              <span>
+                                {t.platforms[release.platform]} ·{' '}
+                                {release.version ? `v${release.version}` : '—'}
+                              </span>
+                              <span className="pill">{t.actions.unsupported}</span>
+                            </>
                           )}
                         </div>
                         <span>
@@ -871,6 +971,12 @@ export default function App() {
                       </div>
 
                       <div className="app-row-actions">{renderPrimaryButton(item)}</div>
+
+                      {activeProgress && (
+                        <div className="app-row-progress">
+                          <DownloadProgressBar progress={activeProgress} locale={locale} />
+                        </div>
+                      )}
                     </article>
                   );
                 })}

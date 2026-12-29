@@ -92,7 +92,7 @@ export interface Translations {
 
 export const TRANSLATIONS: Record<Locale, Translations> = {
   tr: {
-    appTitle: 'bykyo. launcher',
+    appTitle: 'bykyo Launcher',
     tagline: 'Clawd, oyunlar, uygulamalar ve yapay zekâ araçları için tek doğrulanmış katalog.',
     nav: {
       explore: 'Keşfet',
@@ -185,7 +185,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       integrityFailed: 'Bütünlük doğrulaması başarısız! Kurulum güvenlik nedeniyle durduruldu.',
     },
     about: {
-      title: 'bykyo. launcher Hakkında',
+      title: 'bykyo Launcher Hakkında',
       subtitle: 'Üyelik gerektirmeden, doğrulanmış sürüm ve SHA-256 bütünlük kontrolüyle tek katalog.',
       versionLabel: 'Uygulama Sürümü',
       runtimeLabel: 'Çalışma Ortamı',
@@ -199,7 +199,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     },
   },
   en: {
-    appTitle: 'bykyo. launcher',
+    appTitle: 'bykyo Launcher',
     tagline: 'One verified catalog for Clawd, games, apps, and AI tools across PC and mobile.',
     nav: {
       explore: 'Explore',
@@ -292,7 +292,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       integrityFailed: 'Integrity verification failed! Installation was halted for security.',
     },
     about: {
-      title: 'About bykyo. launcher',
+      title: 'About bykyo Launcher',
       subtitle: 'Account-free unified catalog with verified releases and SHA-256 integrity checks.',
       versionLabel: 'App Version',
       runtimeLabel: 'Runtime',

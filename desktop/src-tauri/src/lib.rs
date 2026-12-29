@@ -5,7 +5,19 @@ use bykyo_updater::{
 use serde::{Deserialize, Serialize};
 use std::path::{Path, PathBuf};
 use std::process::Command;
+use std::time::Instant;
+use tauri::Emitter;
 use tokio::io::AsyncWriteExt;
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DownloadProgressEvent {
+    pub app_id: String,
+    pub stage: String,
+    pub downloaded_bytes: u64,
+    pub total_bytes: i64,
+    pub percent: i32,
+}
 
 #[derive(Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -81,7 +93,10 @@ fn detect_installed_apps(rules: Vec<WindowsDetectionRule>) -> Vec<InstalledAppRe
 }
 
 #[tauri::command]
-async fn download_and_verify_package(req: DownloadRequest) -> Result<DownloadOutcome, String> {
+async fn download_and_verify_package(
+    app: tauri::AppHandle,
+    req: DownloadRequest,
+) -> Result<DownloadOutcome, String> {
     if !req.url.starts_with("https://") {
         return Err("Only official HTTPS download sources are permitted.".to_string());
     }
@@ -97,6 +112,28 @@ async fn download_and_verify_package(req: DownloadRequest) -> Result<DownloadOut
         .map_err(|e| format!("Failed to create staging directory: {e}"))?;
 
     let staged_path = staging_dir.join(format!("{}_{}", req.app_id, safe_file_name));
+
+    let emit_progress = |stage: &str, downloaded: u64, total: i64| {
+        let percent = if total > 0 {
+            ((downloaded as f64 / total as f64) * 100.0)
+                .round()
+                .clamp(0.0, 100.0) as i32
+        } else {
+            -1
+        };
+        let _ = app.emit(
+            "download-progress",
+            DownloadProgressEvent {
+                app_id: req.app_id.clone(),
+                stage: stage.to_string(),
+                downloaded_bytes: downloaded,
+                total_bytes: total,
+                percent,
+            },
+        );
+    };
+
+    emit_progress("downloading", 0, -1);
 
     let client = reqwest::Client::builder()
         .user_agent("bykyo-launcher/0.1.0")
@@ -116,6 +153,14 @@ async fn download_and_verify_package(req: DownloadRequest) -> Result<DownloadOut
         ));
     }
 
+    let total_bytes = response
+        .content_length()
+        .map(|len| len as i64)
+        .unwrap_or(-1);
+    let mut downloaded_bytes: u64 = 0;
+    let mut last_emit = Instant::now();
+    emit_progress("downloading", 0, total_bytes);
+
     let mut file = tokio::fs::File::create(&staged_path)
         .await
         .map_err(|e| format!("Failed to create staged file: {e}"))?;
@@ -128,12 +173,29 @@ async fn download_and_verify_package(req: DownloadRequest) -> Result<DownloadOut
         file.write_all(&chunk)
             .await
             .map_err(|e| format!("Failed while writing staged file: {e}"))?;
+        downloaded_bytes += chunk.len() as u64;
+        if last_emit.elapsed().as_millis() >= 100
+            || (total_bytes > 0 && downloaded_bytes as i64 >= total_bytes)
+        {
+            last_emit = Instant::now();
+            emit_progress("downloading", downloaded_bytes, total_bytes);
+        }
     }
 
     file.flush()
         .await
         .map_err(|e| format!("Failed to flush staged file: {e}"))?;
     drop(file);
+
+    emit_progress(
+        "verifying",
+        downloaded_bytes,
+        if total_bytes > 0 {
+            total_bytes
+        } else {
+            downloaded_bytes as i64
+        },
+    );
 
     let target_path = if req.save_to_desktop.unwrap_or(false) {
         dirs::desktop_dir()
@@ -233,5 +295,5 @@ pub fn run() {
             open_external_url
         ])
         .run(tauri::generate_context!())
-        .expect("error while running bykyo. launcher");
+        .expect("error while running bykyo Launcher");
 }

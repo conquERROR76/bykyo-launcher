@@ -163,7 +163,16 @@ describe('Language, category, platform, and search filters', () => {
       { query: 'şifreli', category: 'all', platform: 'all', language: 'all', channel: 'all' },
       'tr'
     );
-    expect(searchTr.map((i) => i.id)).toEqual(['sieve-nettools']);
+    expect(searchTr.map((i) => i.id)).toContain('sieve-nettools');
+    expect(searchTr.map((i) => i.id)).toContain('katvera');
+
+    const windowsOnly = filterCatalogItems(
+      catalog.items,
+      { query: '', category: 'apps', platform: 'windows', language: 'all', channel: 'all' },
+      'tr'
+    );
+    expect(windowsOnly.map((i) => i.id)).toContain('katvera');
+    expect(windowsOnly.map((i) => i.id)).toContain('v-control');
   });
 
   it('compares prerelease and stable versions accurately', () => {

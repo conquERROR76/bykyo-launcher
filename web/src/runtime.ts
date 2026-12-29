@@ -6,6 +6,14 @@ export interface DownloadOutcome {
   installedPath: string;
 }
 
+export interface DownloadProgressEvent {
+  appId: string;
+  stage: 'downloading' | 'verifying' | 'installing' | 'done';
+  downloadedBytes: number;
+  totalBytes: number;
+  percent: number;
+}
+
 interface BykyoAndroidBridge {
   getInstalledApps(rulesJson: string): string;
   launchApp(packageName: string): boolean;
@@ -24,6 +32,8 @@ declare global {
     __TAURI_INTERNALS__?: unknown;
     BykyoAndroid?: BykyoAndroidBridge;
     __bykyoAndroidCallback?: (requestId: string, payloadJson: string) => void;
+    __bykyoDownloadProgress?: (payloadJson: string) => void;
+    __bykyoHandleBack?: () => boolean;
   }
 }
 
@@ -31,6 +41,8 @@ const pendingAndroidCallbacks = new Map<
   string,
   { resolve: (value: DownloadOutcome) => void; reject: (err: Error) => void }
 >();
+
+const progressListeners = new Set<(ev: DownloadProgressEvent) => void>();
 
 if (typeof window !== 'undefined') {
   window.__bykyoAndroidCallback = (requestId: string, payloadJson: string) => {
@@ -56,6 +68,55 @@ if (typeof window !== 'undefined') {
       }
     } catch (err) {
       handler.reject(err instanceof Error ? err : new Error(String(err)));
+    }
+  };
+
+  window.__bykyoDownloadProgress = (payloadJson: string) => {
+    try {
+      const parsed = JSON.parse(payloadJson) as DownloadProgressEvent;
+      for (const listener of progressListeners) {
+        listener(parsed);
+      }
+    } catch {
+      // Ignore malformed progress payload
+    }
+  };
+}
+
+export function subscribeDownloadProgress(
+  listener: (ev: DownloadProgressEvent) => void
+): () => void {
+  progressListeners.add(listener);
+
+  let unlistenTauri: (() => void) | null = null;
+  let disposed = false;
+
+  if (isTauriRuntime() && !isAndroidNativeRuntime()) {
+    void import('@tauri-apps/api/event')
+      .then(({ listen }) =>
+        listen<DownloadProgressEvent>('download-progress', (event) => {
+          if (!disposed) {
+            listener(event.payload);
+          }
+        })
+      )
+      .then((unlisten) => {
+        if (disposed) {
+          unlisten();
+        } else {
+          unlistenTauri = unlisten;
+        }
+      })
+      .catch(() => {
+        // Ignore if event plugin unavailable
+      });
+  }
+
+  return () => {
+    disposed = true;
+    progressListeners.delete(listener);
+    if (unlistenTauri) {
+      unlistenTauri();
     }
   };
 }
@@ -135,6 +196,18 @@ export async function downloadAndVerify(params: {
   saveToDesktop?: boolean;
 }): Promise<DownloadOutcome> {
   if (isAndroidNativeRuntime()) {
+    const isApk =
+      params.fileName.toLowerCase().endsWith('.apk') ||
+      params.url.toLowerCase().endsWith('.apk');
+    if (!isApk) {
+      window.BykyoAndroid!.openExternalUrl(params.url);
+      return {
+        appId: params.appId,
+        verifiedSha256: params.expectedSha256 ?? '',
+        installedPath: params.url,
+      };
+    }
+
     return new Promise<DownloadOutcome>((resolve, reject) => {
       const requestId = `apk_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
       pendingAndroidCallbacks.set(requestId, { resolve, reject });

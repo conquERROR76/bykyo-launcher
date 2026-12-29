@@ -17,7 +17,7 @@
       "languages": ["tr", "en"],
       "repoUrl": "https://github.com/conquERROR76/clawd-desktop",
       "githubRepo": "conquERROR76/clawd-desktop",
-      "iconUrl": "https://raw.githubusercontent.com/conquERROR76/clawd-desktop/main/ani/bulut_001.png",
+      "iconUrl": "/icons/clawd-desktop.png",
       "screenshots": [
         {
           "url": "https://raw.githubusercontent.com/conquERROR76/clawd-desktop/main/docs/images/desktop_preview.png",
@@ -497,7 +497,7 @@
       "languages": ["tr", "en"],
       "repoUrl": "https://github.com/conquERROR76/sieve",
       "githubRepo": "conquERROR76/sieve",
-      "iconUrl": "https://raw.githubusercontent.com/conquERROR76/sieve/main/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp",
+      "iconUrl": "/icons/sieve.svg",
       "screenshots": [
         {
           "url": "https://raw.githubusercontent.com/conquERROR76/sieve/main/docs/images/screen-home.png",
@@ -613,7 +613,7 @@
       "languages": ["tr", "en"],
       "repoUrl": "https://github.com/conquERROR76/Lumora",
       "githubRepo": "conquERROR76/Lumora",
-      "iconUrl": null,
+      "iconUrl": "/icons/lumora.svg",
       "screenshots": [
         {
           "url": "https://raw.githubusercontent.com/conquERROR76/Lumora/main/docs/images/dashboard.png",
@@ -762,6 +762,130 @@
               },
               "packageType": "apk",
               "fileName": "Anatolia-02.apk",
+              "url": null,
+              "sizeBytes": null,
+              "sha256": null,
+              "official": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "katvera",
+      "name": "Katvera",
+      "category": "apps",
+      "summary": {
+        "tr": "Windows 11 uygulamaları için bağımsız profil klonlama ve tekrar kullanılabilir Windows Sandbox ortam yöneticisi.",
+        "en": "Independent profile cloning and reusable Windows Sandbox environment manager for Windows 11 apps."
+      },
+      "description": {
+        "tr": "Hafif klon profilleri, tam izole Windows Sandbox şablonları, sağ tık menüsü entegrasyonu, AES-256 şifreli profil yedekleme ve 5 dil desteği sunan Windows 11 masaüstü uygulaması. Henüz herkese açık çevrimiçi indirme paketi yayımlanmadı.",
+        "en": "Windows 11 desktop app offering lightweight profile clones, isolated reusable Windows Sandbox templates, context-menu integration, AES-256 encrypted profile backups, and 5-language UI. No public online release package has been published yet."
+      },
+      "languages": ["tr", "en"],
+      "repoUrl": null,
+      "githubRepo": null,
+      "iconUrl": "/icons/katvera.svg",
+      "screenshots": [],
+      "platforms": [
+        {
+          "platform": "windows",
+          "version": "0.2.0",
+          "channel": "beta",
+          "sizeBytes": null,
+          "publishedAt": null,
+          "releaseUrl": null,
+          "changelog": {
+            "tr": [
+              "Hafif klon profilleri, kalıcı sandbox klonları ve hazır uygulamalı Windows Sandbox şablonları.",
+              "Ortam Tasarımcısı, sağ tık menüsü entegrasyonu ve AES-256 profil yedeği."
+            ],
+            "en": [
+              "Lightweight profile clones, persistent sandbox clones, and preloaded Windows Sandbox templates.",
+              "Environment Designer, context-menu integration, and AES-256 encrypted profile backups."
+            ]
+          },
+          "requirements": {
+            "tr": "Windows 11 (64-bit) ve .NET 10 Desktop. Tam sandbox için Windows Sandbox özelliği gerekir.",
+            "en": "Windows 11 (64-bit) with .NET 10 Desktop. Windows Sandbox feature required for full sandbox mode."
+          },
+          "windowsDetection": {
+            "executableNames": ["Katvera.exe"],
+            "registryDisplayNames": ["Katvera"],
+            "installFolderNames": ["Katvera", "katvera"]
+          },
+          "downloads": [
+            {
+              "id": "katvera-win-pending",
+              "label": {
+                "tr": "Windows 11 Kurulum Paketi (Henüz çevrimiçi yayımlanmadı)",
+                "en": "Windows 11 Installer (Not yet published online)"
+              },
+              "packageType": "installer",
+              "fileName": "Katvera-Setup-0.2.0.exe",
+              "url": null,
+              "sizeBytes": null,
+              "sha256": null,
+              "official": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v-control",
+      "name": "V-Control",
+      "category": "apps",
+      "summary": {
+        "tr": "HP OMEN, Victus ve HP laptoplar için Rust ile yazılmış sürücüsüz sistem ve servis yöneticisi (UnbloatHP).",
+        "en": "Driverless, ultra-lightweight Rust system & HP service manager (UnbloatHP) for HP OMEN, Victus, and HP laptops."
+      },
+      "description": {
+        "tr": "WinRing0 veya özel kernel sürücüsü olmadan yalnızca WMI + NVML ile çalışan, UnbloatHP tek tıkla servis yönetimi + geri alma (Rollback) ve OMEN tuşu devralma sunan ultra hafif Windows uygulaması. Henüz herkese açık çevrimiçi indirme paketi yayımlanmadı.",
+        "en": "Ultra-lightweight Windows utility using only WMI + NVML with zero kernel drivers, offering UnbloatHP one-click service management with rollback and native OMEN key handling. No public online release package has been published yet."
+      },
+      "languages": ["tr", "en"],
+      "repoUrl": null,
+      "githubRepo": null,
+      "iconUrl": "/icons/v-control.svg",
+      "screenshots": [],
+      "platforms": [
+        {
+          "platform": "windows",
+          "version": "0.1.0-dev",
+          "channel": "prototype",
+          "sizeBytes": null,
+          "publishedAt": null,
+          "releaseUrl": null,
+          "changelog": {
+            "tr": [
+              "UnbloatHP evrensel HP servis yöneticisi, anlık görüntü (Snapshot) ve tek tıkla Rollback.",
+              "Native Rust arayüz, OMEN tuşu yakalama ve anakart güvenlik veritabanı."
+            ],
+            "en": [
+              "UnbloatHP universal HP service manager with Snapshot and one-click Rollback.",
+              "Native Rust UI, OMEN key interception, and board safety database."
+            ]
+          },
+          "requirements": {
+            "tr": "Windows 10 / 11 (64-bit), HP OMEN / Victus / HP dizüstü bilgisayar.",
+            "en": "Windows 10 / 11 (64-bit) on HP OMEN, Victus, or HP laptops."
+          },
+          "windowsDetection": {
+            "executableNames": ["vcontrol-ui.exe", "V-Control.exe"],
+            "registryDisplayNames": ["V-Control"],
+            "installFolderNames": ["V-Control", "v-control"]
+          },
+          "downloads": [
+            {
+              "id": "v-control-win-pending",
+              "label": {
+                "tr": "Windows Paketi (Henüz çevrimiçi yayımlanmadı)",
+                "en": "Windows Package (Not yet published online)"
+              },
+              "packageType": "portable",
+              "fileName": "V-Control-Windows-x64.zip",
               "url": null,
               "sizeBytes": null,
               "sha256": null,

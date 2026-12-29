@@ -2,14 +2,23 @@ package dev.bykyo.launcher
 
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.SystemClock
 import android.provider.Settings
+import android.view.View
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
+import androidx.activity.OnBackPressedCallback
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.core.content.FileProvider
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -22,14 +31,66 @@ import kotlin.concurrent.thread
 class MainActivity : TauriActivity() {
   private var attachedWebView: WebView? = null
 
+  // Handle Android system back button/gesture ourselves so SPA screens navigate back instead of exiting immediately
+  override val handleBackNavigation: Boolean = false
+
   override fun onCreate(savedInstanceState: Bundle?) {
-    enableEdgeToEdge()
+    val bgDark = Color.parseColor("#0D0D0F")
+    val navDark = Color.parseColor("#18181D")
+    enableEdgeToEdge(
+      statusBarStyle = SystemBarStyle.dark(bgDark),
+      navigationBarStyle = SystemBarStyle.dark(navDark)
+    )
     super.onCreate(savedInstanceState)
+
+    window.decorView.setBackgroundColor(bgDark)
+    val insetsController = WindowCompat.getInsetsController(window, window.decorView)
+    insetsController.isAppearanceLightStatusBars = false
+    insetsController.isAppearanceLightNavigationBars = false
+
+    val contentView = findViewById<View>(android.R.id.content)
+    contentView.setBackgroundColor(bgDark)
+    ViewCompat.setOnApplyWindowInsetsListener(contentView) { view, windowInsets ->
+      val sysBars = windowInsets.getInsets(
+        WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+      )
+      val ime = windowInsets.getInsets(WindowInsetsCompat.Type.ime())
+      view.updatePadding(
+        left = sysBars.left,
+        top = sysBars.top,
+        right = sysBars.right,
+        bottom = maxOf(sysBars.bottom, ime.bottom)
+      )
+      WindowInsetsCompat.CONSUMED
+    }
+    ViewCompat.requestApplyInsets(contentView)
+
+    onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+      override fun handleOnBackPressed() {
+        val webView = attachedWebView
+        if (webView == null) {
+          moveTaskToBack(true)
+          return
+        }
+        webView.evaluateJavascript(
+          "(function(){ try { return Boolean(window.__bykyoHandleBack && window.__bykyoHandleBack()); } catch (e) { return false; } })()"
+        ) { result ->
+          if (result != "true") {
+            if (webView.canGoBack()) {
+              webView.goBack()
+            } else {
+              moveTaskToBack(true)
+            }
+          }
+        }
+      }
+    })
   }
 
   override fun onWebViewCreate(webView: WebView) {
     super.onWebViewCreate(webView)
     attachedWebView = webView
+    webView.setBackgroundColor(Color.parseColor("#0D0D0F"))
     webView.addJavascriptInterface(BykyoAndroidBridge(), "BykyoAndroid")
   }
 
@@ -40,6 +101,34 @@ class MainActivity : TauriActivity() {
     runOnUiThread {
       webView.evaluateJavascript(
         "window.__bykyoAndroidCallback && window.__bykyoAndroidCallback($escapedId, $escapedPayload);",
+        null
+      )
+    }
+  }
+
+  private fun dispatchProgress(
+    appId: String,
+    stage: String,
+    downloadedBytes: Long,
+    totalBytes: Long
+  ) {
+    val webView = attachedWebView ?: return
+    val payload = JSONObject().apply {
+      put("appId", appId)
+      put("stage", stage)
+      put("downloadedBytes", downloadedBytes)
+      put("totalBytes", totalBytes)
+      val pct = if (totalBytes > 0L) {
+        ((downloadedBytes * 100.0) / totalBytes.toDouble()).toInt().coerceIn(0, 100)
+      } else {
+        -1
+      }
+      put("percent", pct)
+    }
+    val escapedPayload = JSONObject.quote(payload.toString())
+    runOnUiThread {
+      webView.evaluateJavascript(
+        "window.__bykyoDownloadProgress && window.__bykyoDownloadProgress($escapedPayload);",
         null
       )
     }
@@ -144,6 +233,8 @@ class MainActivity : TauriActivity() {
         val targetFile = File(apkDir, safeName)
 
         try {
+          dispatchProgress(appId, "downloading", 0L, -1L)
+
           var currentUrl = url
           var conn: HttpURLConnection
           var redirects = 0
@@ -153,7 +244,7 @@ class MainActivity : TauriActivity() {
               instanceFollowRedirects = false
               connectTimeout = 20000
               readTimeout = 60000
-              setRequestProperty("User-Agent", "bykyo-launcher/0.0.1")
+              setRequestProperty("User-Agent", "bykyo-launcher/0.1.0")
             }
             val code = conn.responseCode
             if (code in 300..399 && redirects < 6) {
@@ -173,6 +264,11 @@ class MainActivity : TauriActivity() {
             break
           }
 
+          val totalBytes = conn.contentLengthLong.let { if (it > 0L) it else -1L }
+          var downloadedBytes = 0L
+          var lastEmitAt = 0L
+          dispatchProgress(appId, "downloading", 0L, totalBytes)
+
           val digest = MessageDigest.getInstance("SHA-256")
           val buffer = ByteArray(64 * 1024)
           conn.inputStream.use { input ->
@@ -182,11 +278,19 @@ class MainActivity : TauriActivity() {
                 if (read <= 0) break
                 digest.update(buffer, 0, read)
                 output.write(buffer, 0, read)
+                downloadedBytes += read
+                val now = SystemClock.elapsedRealtime()
+                if (now - lastEmitAt >= 100L || (totalBytes > 0L && downloadedBytes >= totalBytes)) {
+                  lastEmitAt = now
+                  dispatchProgress(appId, "downloading", downloadedBytes, totalBytes)
+                }
               }
               output.flush()
             }
           }
           conn.disconnect()
+
+          dispatchProgress(appId, "verifying", downloadedBytes, if (totalBytes > 0L) totalBytes else downloadedBytes)
 
           val actualSha = digest.digest().joinToString("") { "%02x".format(it) }
           if (actualSha != normalizedExpected) {
@@ -214,6 +318,8 @@ class MainActivity : TauriActivity() {
             dispatchCallback(requestId, out)
             return@thread
           }
+
+          dispatchProgress(appId, "installing", downloadedBytes, if (totalBytes > 0L) totalBytes else downloadedBytes)
 
           val apkUri = FileProvider.getUriForFile(
             this@MainActivity,
