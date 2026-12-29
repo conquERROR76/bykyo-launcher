@@ -84,3 +84,9 @@ npm run build
 - [UI_DESIGN_GUIDE.md](UI_DESIGN_GUIDE.md) — Arayüz rehberi
 - [ROADMAP.md](ROADMAP.md) — Yol haritası
 - [assets/brand/BRAND.md](assets/brand/BRAND.md) — bykyo marka ve logo rehberi
+
+---
+
+## Marka ve Logo Hakları
+
+**`bykyo. launcher`** ve **`bykyo.`** marka adları, logoları, resmi uygulama ikonları ve görsel kimlik varlıkları yazılım lisanslarından bağımsızdır ve tüm hakları saklıdır (bykyo.). Değiştirilmiş dağıtımlarda resmi marka varlıkları kullanılmamalıdır. Ayrıntılar için [BRAND_NOTICE.md](BRAND_NOTICE.md) ve [TRADEMARKS.md](TRADEMARKS.md) dosyalarına bakın.
