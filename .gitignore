@@ -18,3 +18,8 @@ release/
 .DS_Store
 Thumbs.db
 *.log
+
+# Local planning notes and scripts
+PROJECT_SPEC.md
+ROADMAP.md
+UI_DESIGN_GUIDE.md
