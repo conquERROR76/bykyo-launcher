@@ -1,3 +1,4 @@
+import { compareVersions } from './catalog';
 import type {
   CatalogDocument,
   CatalogItem,
@@ -196,6 +197,19 @@ export function parseChangelogBullets(body: string | null): string[] {
     .slice(0, 6);
 }
 
+function normalizeIdentityKey(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, '');
+}
+
+function stripRepoReleaseSuffix(repoName: string): string {
+  return repoName.replace(/[-_.]?(releases|release|binaries|dist)$/i, '').trim();
+}
+
+export function formatDiscoveredAppName(repoName: string): string {
+  const stripped = stripRepoReleaseSuffix(repoName);
+  return stripped.length > 0 ? stripped : repoName;
+}
+
 export function buildPlatformsFromRelease(
   repo: GitHubRepoApi,
   release: GitHubReleaseApi,
@@ -236,9 +250,15 @@ export function buildPlatformsFromRelease(
   };
 
   for (const [platformId, bucket] of grouped.entries()) {
-    bucket.downloads.sort(
-      (a, b) => preferredOrder[a.packageType] - preferredOrder[b.packageType]
-    );
+    bucket.downloads.sort((a, b) => {
+      const orderDiff = preferredOrder[a.packageType] - preferredOrder[b.packageType];
+      if (orderDiff !== 0) return orderDiff;
+      const verA = a.fileName ? extractAssetVersion(a.fileName, release.tag_name) : null;
+      const verB = b.fileName ? extractAssetVersion(b.fileName, release.tag_name) : null;
+      const verDiff = compareVersions(verB, verA);
+      if (verDiff !== null && verDiff !== 0) return verDiff;
+      return (b.sizeBytes ?? 0) - (a.sizeBytes ?? 0);
+    });
     const existing = existingPlatforms?.find((p) => p.platform === platformId);
     const primaryDownload = bucket.downloads[0];
     const primarySize = primaryDownload?.sizeBytes ?? null;
@@ -273,11 +293,25 @@ export function mergeGitHubPublicReleases(
   syncedAt: string
 ): { catalog: CatalogDocument; discoveredCount: number; updatedCount: number } {
   const itemsByRepo = new Map<string, CatalogItem>();
+  const itemsByKey = new Map<string, CatalogItem>();
+
+  const registerItem = (item: CatalogItem) => {
+    if (item.githubRepo) {
+      itemsByRepo.set(item.githubRepo.toLowerCase(), item);
+      const repoPart = item.githubRepo.split('/').pop() ?? item.githubRepo;
+      itemsByKey.set(normalizeIdentityKey(repoPart), item);
+      const strippedRepoPart = stripRepoReleaseSuffix(repoPart);
+      if (strippedRepoPart) {
+        itemsByKey.set(normalizeIdentityKey(strippedRepoPart), item);
+      }
+    }
+    itemsByKey.set(normalizeIdentityKey(item.id), item);
+    itemsByKey.set(normalizeIdentityKey(item.name), item);
+  };
+
   const mergedItems: CatalogItem[] = baseCatalog.items.map((item) => {
     const copy = structuredClone(item);
-    if (copy.githubRepo) {
-      itemsByRepo.set(copy.githubRepo.toLowerCase(), copy);
-    }
+    registerItem(copy);
     return copy;
   });
 
@@ -290,14 +324,40 @@ export function mergeGitHubPublicReleases(
     }
 
     const repoKey = repo.full_name.toLowerCase();
-    const existing = itemsByRepo.get(repoKey);
+    const repoNameKey = normalizeIdentityKey(repo.name);
+    const strippedNameKey = normalizeIdentityKey(stripRepoReleaseSuffix(repo.name));
+    const existing =
+      itemsByRepo.get(repoKey) ??
+      itemsByKey.get(repoNameKey) ??
+      (strippedNameKey ? itemsByKey.get(strippedNameKey) : undefined);
 
     if (existing) {
+      if (!existing.githubRepo) {
+        existing.githubRepo = repo.full_name;
+      }
+      if (!existing.repoUrl) {
+        existing.repoUrl = repo.html_url;
+      }
       const livePlatforms = buildPlatformsFromRelease(repo, release, existing.platforms);
       if (livePlatforms.length > 0) {
-        existing.platforms = livePlatforms;
+        const liveById = new Map(livePlatforms.map((p) => [p.platform, p]));
+        const nextPlatforms: PlatformRelease[] = [];
+        for (const p of existing.platforms) {
+          const replacement = liveById.get(p.platform);
+          if (replacement) {
+            nextPlatforms.push(replacement);
+            liveById.delete(p.platform);
+          } else {
+            nextPlatforms.push(p);
+          }
+        }
+        for (const extra of liveById.values()) {
+          nextPlatforms.push(extra);
+        }
+        existing.platforms = nextPlatforms;
         updatedCount += 1;
       }
+      registerItem(existing);
       continue;
     }
 
@@ -306,13 +366,14 @@ export function mergeGitHubPublicReleases(
       continue;
     }
 
+    const displayName = formatDiscoveredAppName(repo.name);
     const desc =
       repo.description?.trim() ||
-      `${repo.name} — GitHub Releases üzerinden otomatik algılanan herkese açık yayın.`;
+      `${displayName} — GitHub Releases üzerinden otomatik algılanan herkese açık yayın.`;
 
     const newItem: CatalogItem = {
-      id: repo.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-      name: repo.name,
+      id: displayName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+      name: displayName,
       category: inferCategory(repo),
       summary: { tr: desc, en: desc },
       description: { tr: desc, en: desc },
@@ -325,7 +386,7 @@ export function mergeGitHubPublicReleases(
     };
 
     mergedItems.push(newItem);
-    itemsByRepo.set(repoKey, newItem);
+    registerItem(newItem);
     discoveredCount += 1;
   }
 

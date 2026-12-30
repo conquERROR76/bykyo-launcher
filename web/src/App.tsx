@@ -80,7 +80,7 @@ const DEFAULT_FILTERS: CatalogFilters = {
   channel: 'all',
 };
 
-const CACHE_KEY = 'bykyo_launcher_github_cache_v2';
+const CACHE_KEY = 'bykyo_launcher_github_cache_v3';
 const CACHE_TTL_MS = 15 * 60 * 1000;
 
 export default function App() {
@@ -179,9 +179,11 @@ export default function App() {
         if (rawCache) {
           const parsed = JSON.parse(rawCache) as {
             savedAt: number;
+            bundledGeneratedAt?: string;
             catalog: CatalogDocument;
           };
           if (
+            parsed.bundledGeneratedAt === baseDoc.generatedAt &&
             Date.now() - parsed.savedAt < CACHE_TTL_MS &&
             validateCatalogDocument(parsed.catalog).valid
           ) {
@@ -204,7 +206,11 @@ export default function App() {
         try {
           window.localStorage.setItem(
             CACHE_KEY,
-            JSON.stringify({ savedAt: Date.now(), catalog: result.catalog })
+            JSON.stringify({
+              savedAt: Date.now(),
+              bundledGeneratedAt: baseDoc.generatedAt,
+              catalog: result.catalog,
+            })
           );
         } catch {
           // Ignore storage quota errors
@@ -531,13 +537,13 @@ export default function App() {
         <div className="brand-header">
           <img
             src="/brand/bykyo_launcher_icon.svg"
-            alt="bykyo Launcher"
+            alt="bykyo. launcher"
             style={{ width: 32, height: 32, borderRadius: 8, display: 'block' }}
           />
           <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.15 }}>
-            <strong style={{ fontSize: 14, color: 'var(--text)' }}>bykyo</strong>
+            <strong style={{ fontSize: 14, color: 'var(--text)' }}>bykyo.</strong>
             <span className="brand-suffix" style={{ fontSize: 11 }}>
-              Launcher
+              launcher
             </span>
           </div>
         </div>
@@ -677,11 +683,11 @@ export default function App() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
             <img
               src="/brand/bykyo_launcher_icon.svg"
-              alt="bykyo Launcher"
+              alt="bykyo. launcher"
               style={{ width: 28, height: 28, borderRadius: 7, display: 'block', flexShrink: 0 }}
             />
             <strong style={{ fontSize: 15, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-              bykyo Launcher
+              bykyo. launcher
             </strong>
           </div>
           <div style={{ display: 'flex', gap: 6, flexShrink: 0 }}>

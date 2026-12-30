@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 interface AppIconProps {
   name: string;
@@ -8,6 +8,10 @@ interface AppIconProps {
 
 export const AppIcon: React.FC<AppIconProps> = ({ name, iconUrl, size = 50 }) => {
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [iconUrl]);
 
   const initials = name
     .split(/\s+/)

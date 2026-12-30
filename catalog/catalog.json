@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-30T01:25:00Z",
+  "generatedAt": "2026-12-30T11:20:00Z",
   "items": [
     {
       "id": "clawd-desktop",
@@ -92,13 +92,13 @@
         "en": "ESP32 CYD smart desk display firmware and Windows Studio companion."
       },
       "description": {
-        "tr": "3D Vinyl Spotify oynatıcı, çoklu yapay zekâ kota takibi, 4 yönlü ekran modu, 4 seviyeli AI iş bitti uyarı önceliği ve T3 Code entegrasyonu içeren masaüstü ekran ekosistemi.",
-        "en": "Desk display ecosystem featuring a 3D Vinyl Spotify player, multi-AI quota tracking, 4-way screen orientation, 4-level AI completion alert priority, and T3 Code integration."
+        "tr": "3D Vinyl Spotify oynatıcı, çoklu yapay zekâ kota takibi, 4 yönlü ekran modu, uçak ve deprem radarı, 4 seviyeli AI iş bitti uyarı önceliği ve T3 Code entegrasyonu içeren masaüstü ekran ekosistemi.",
+        "en": "Desk display ecosystem featuring a 3D Vinyl Spotify player, multi-AI quota tracking, 4-way screen orientation, flight & earthquake radar, 4-level AI completion alerts, and T3 Code integration."
       },
       "languages": ["tr", "en"],
       "repoUrl": "https://github.com/conquERROR76/clawd-ekran",
       "githubRepo": "conquERROR76/clawd-ekran",
-      "iconUrl": "https://raw.githubusercontent.com/conquERROR76/clawd-ekran/main/assets/clawdpad_logo.png",
+      "iconUrl": "/icons/clawd-pad.png",
       "screenshots": [
         {
           "url": "https://raw.githubusercontent.com/conquERROR76/clawd-ekran/main/docs/images/studio_preview.png",
@@ -120,21 +120,21 @@
       "platforms": [
         {
           "platform": "windows",
-          "version": "1.2.0",
+          "version": "1.3.0",
           "channel": "stable",
-          "sizeBytes": 18336007,
-          "publishedAt": "2026-12-25T14:44:47Z",
-          "releaseUrl": "https://github.com/conquERROR76/clawd-ekran/releases/tag/v1.2",
+          "sizeBytes": 18577492,
+          "publishedAt": "2026-12-28T23:13:32Z",
+          "releaseUrl": "https://github.com/conquERROR76/clawd-ekran/releases/tag/v1.3",
           "changelog": {
             "tr": [
-              "4 yönlü ekran modu ve 41 pencere için özel dikey (240×320) tasarım.",
-              "Ana ekrandan üstten açılır Kontrol Merkezi ve 4 genel ekran teması.",
-              "T3 Code aktif yazışma takibi ve 4 seviyeli AI iş bitti uyarısı."
+              "ClawdPad Studio v1.3 Windows taşınabilir paketi.",
+              "4 yönlü ekran modu, uçak/deprem radarı ve T3 Code aktif yazışma takibi.",
+              "3D Vinyl Spotify oynatıcı ve 4 genel ekran teması."
             ],
             "en": [
-              "4-way screen orientation with custom vertical (240x320) layouts for all 41 screens.",
-              "Top pull-down Control Center and 4 global display themes including bykyo theme.",
-              "T3 Code active session tracking and 4-level AI completion alerts."
+              "ClawdPad Studio v1.3 Windows portable package.",
+              "4-way screen orientation, flight/earthquake radar, and T3 Code session tracking.",
+              "3D Vinyl Spotify player and 4 global display themes."
             ]
           },
           "requirements": {
@@ -154,27 +154,27 @@
                 "en": "ClawdPad Studio Windows Portable (.zip)"
               },
               "packageType": "portable",
-              "fileName": "ClawdPad_Studio_v1.2_Windows_Portable.zip",
-              "url": "https://github.com/conquERROR76/clawd-ekran/releases/download/v1.2/ClawdPad_Studio_v1.2_Windows_Portable.zip",
-              "sizeBytes": 18336007,
-              "sha256": "9dad6a38d4d07ab7374b7d1ce5e372f2ed1500a76e36c2ef26adb1fcef492b37",
+              "fileName": "ClawdPad_Studio_v1.3_Windows_Portable.zip",
+              "url": "https://github.com/conquERROR76/clawd-ekran/releases/download/v1.3/ClawdPad_Studio_v1.3_Windows_Portable.zip",
+              "sizeBytes": 18577492,
+              "sha256": "b5f794d9fe69d8b928d57cab29755e63f38b09b97de70fb8397e4f5b0ab5628d",
               "official": true
             }
           ]
         },
         {
           "platform": "esp32",
-          "version": "1.2.0",
+          "version": "1.3.0",
           "channel": "stable",
-          "sizeBytes": 1310576,
-          "publishedAt": "2026-12-25T14:44:47Z",
-          "releaseUrl": "https://github.com/conquERROR76/clawd-ekran/releases/tag/v1.2",
+          "sizeBytes": 1332256,
+          "publishedAt": "2026-12-28T23:13:32Z",
+          "releaseUrl": "https://github.com/conquERROR76/clawd-ekran/releases/tag/v1.3",
           "changelog": {
             "tr": [
-              "CYD tek USB, CYD çift USB (2USB) ve ters renk paneli için ayrı .bin yazılımları."
+              "CYD tek USB, CYD çift USB (2USB) ve ters renk paneli için ayrı v1.3 .bin yazılımları."
             ],
             "en": [
-              "Dedicated .bin firmware builds for CYD single-USB, CYD 2USB, and inverted-color displays."
+              "Dedicated v1.3 .bin firmware builds for CYD single-USB, CYD 2USB, and inverted-color displays."
             ]
           },
           "requirements": {
@@ -190,10 +190,10 @@
                 "en": "CYD Standard Firmware (.bin)"
               },
               "packageType": "firmware",
-              "fileName": "clawdpad_cyd_v1.2.bin",
-              "url": "https://github.com/conquERROR76/clawd-ekran/releases/download/v1.2/clawdpad_cyd_v1.2.bin",
-              "sizeBytes": 1310576,
-              "sha256": "af5fb51f8695b4f1c7c6a944a527d490a13022c1c54a9f1eba6d82c62bd688f6",
+              "fileName": "clawdpad_cyd_v1.3.bin",
+              "url": "https://github.com/conquERROR76/clawd-ekran/releases/download/v1.3/clawdpad_cyd_v1.3.bin",
+              "sizeBytes": 1332256,
+              "sha256": "d027521bfff8888cb48c05837a656013f3ea62132c78bb30d0884ae2a42f5458",
               "official": true
             },
             {
@@ -203,10 +203,23 @@
                 "en": "CYD 2USB Firmware (.bin)"
               },
               "packageType": "firmware",
-              "fileName": "clawdpad_cyd2usb_v1.2.bin",
-              "url": "https://github.com/conquERROR76/clawd-ekran/releases/download/v1.2/clawdpad_cyd2usb_v1.2.bin",
-              "sizeBytes": 1310480,
-              "sha256": "f3b4ba1b23138e9b5692482cc33745f13db18934fdbc4821ce14816f9919fcf9",
+              "fileName": "clawdpad_cyd2usb_v1.3.bin",
+              "url": "https://github.com/conquERROR76/clawd-ekran/releases/download/v1.3/clawdpad_cyd2usb_v1.3.bin",
+              "sizeBytes": 1332160,
+              "sha256": "e66618f7182b52364e12c9d01233bde2f9be356a3f2f11a6c0a7a32c32fc946d",
+              "official": true
+            },
+            {
+              "id": "clawdpad-fw-cyd-inv",
+              "label": {
+                "tr": "CYD Ters Renk Firmware (.bin)",
+                "en": "CYD Inverted Color Firmware (.bin)"
+              },
+              "packageType": "firmware",
+              "fileName": "clawdpad_cyd_inv_v1.3.bin",
+              "url": "https://github.com/conquERROR76/clawd-ekran/releases/download/v1.3/clawdpad_cyd_inv_v1.3.bin",
+              "sizeBytes": 1332256,
+              "sha256": "c43e4a9a44dacfe087d422bee3c5cca824e18af7be9403242faab3e110e10908",
               "official": true
             }
           ]
@@ -228,7 +241,7 @@
       "languages": ["tr", "en"],
       "repoUrl": "https://github.com/conquERROR76/SiteDock",
       "githubRepo": "conquERROR76/SiteDock",
-      "iconUrl": "https://raw.githubusercontent.com/conquERROR76/SiteDock/main/docs/images/logo.svg",
+      "iconUrl": "/icons/sitedock.svg",
       "screenshots": [
         {
           "url": "https://raw.githubusercontent.com/conquERROR76/SiteDock/main/docs/images/windows-desktop.png",
@@ -250,11 +263,11 @@
       "platforms": [
         {
           "platform": "windows",
-          "version": "0.2.0",
+          "version": "0.2.1",
           "channel": "stable",
-          "sizeBytes": 3862761,
-          "publishedAt": "2026-12-27T02:28:48Z",
-          "releaseUrl": "https://github.com/conquERROR76/SiteDock/releases/tag/v0.2.0",
+          "sizeBytes": 3884683,
+          "publishedAt": "2026-12-29T05:47:58Z",
+          "releaseUrl": "https://github.com/conquERROR76/SiteDock/releases/tag/v0.2.1",
           "changelog": {
             "tr": [
               "Windows kurulum paketi (Setup) ve taşınabilir tek dosya (.exe) desteği.",
@@ -270,7 +283,7 @@
             "en": "Windows 10 / 11 (64-bit) with WebView2."
           },
           "windowsDetection": {
-            "executableNames": ["SiteDock.exe"],
+            "executableNames": ["SiteDock.exe", "sitedock.exe"],
             "registryDisplayNames": ["SiteDock"],
             "installFolderNames": ["SiteDock", "sitedock"]
           },
@@ -282,10 +295,10 @@
                 "en": "Windows Installer (x64 Setup)"
               },
               "packageType": "installer",
-              "fileName": "SiteDock-Setup-0.2.0-x64.exe",
-              "url": "https://github.com/conquERROR76/SiteDock/releases/download/v0.2.0/SiteDock-Setup-0.2.0-x64.exe",
-              "sizeBytes": 3862761,
-              "sha256": "49ef09fbedb5af376d41e2476ddeb7b94ded327cfbb2a4a3eff310fbdad62e55",
+              "fileName": "SiteDock-Setup-0.2.1-x64.exe",
+              "url": "https://github.com/conquERROR76/SiteDock/releases/download/v0.2.1/SiteDock-Setup-0.2.1-x64.exe",
+              "sizeBytes": 3884683,
+              "sha256": "926af14534179df044a6f9cc857d0aa545d1a346aa37e2f01aaaa28fba5a3404",
               "official": true
             },
             {
@@ -296,26 +309,26 @@
               },
               "packageType": "portable",
               "fileName": "SiteDock.exe",
-              "url": "https://github.com/conquERROR76/SiteDock/releases/download/v0.2.0/SiteDock.exe",
+              "url": "https://github.com/conquERROR76/SiteDock/releases/download/v0.2.1/SiteDock.exe",
               "sizeBytes": 15202816,
-              "sha256": "d36c9e7f587cb3d9a382bc0e218e55ba3a2cbe4e0fdd4b36573ceca5e28984d3",
+              "sha256": "61074342d0dab0ffdb1ce8dc5191f57e2221a4971843abbfd68feae0ced980a1",
               "official": true
             }
           ]
         },
         {
           "platform": "android",
-          "version": "0.2.0",
+          "version": "0.2.1",
           "channel": "stable",
-          "sizeBytes": 36211871,
-          "publishedAt": "2026-12-27T02:28:48Z",
-          "releaseUrl": "https://github.com/conquERROR76/SiteDock/releases/tag/v0.2.0",
+          "sizeBytes": 65038687,
+          "publishedAt": "2026-12-29T05:47:58Z",
+          "releaseUrl": "https://github.com/conquERROR76/SiteDock/releases/tag/v0.2.1",
           "changelog": {
             "tr": [
-              "Android APK sürümü v0.2.0 yayınlandı."
+              "Android APK sürümü v0.2.1 yayınlandı."
             ],
             "en": [
-              "Android APK release v0.2.0 published."
+              "Android APK release v0.2.1 published."
             ]
           },
           "requirements": {
@@ -332,10 +345,10 @@
                 "en": "Android APK"
               },
               "packageType": "apk",
-              "fileName": "SiteDock-0.2.0-android.apk",
-              "url": "https://github.com/conquERROR76/SiteDock/releases/download/v0.2.0/SiteDock-0.2.0-android.apk",
-              "sizeBytes": 36211871,
-              "sha256": "be71d59b4bcfd13ce47586ba9f5436ce4e5df38d85291a2703a7152a393ef0e6",
+              "fileName": "SiteDock-0.2.1-android.apk",
+              "url": "https://github.com/conquERROR76/SiteDock/releases/download/v0.2.1/SiteDock-0.2.1-android.apk",
+              "sizeBytes": 65038687,
+              "sha256": "b3b2a674d70a102bd053c6a7ea00bd39ba770b55bb95848124be20887398fab9",
               "official": true
             }
           ]
@@ -357,7 +370,7 @@
       "languages": ["tr", "en"],
       "repoUrl": "https://github.com/conquERROR76/WireGrab",
       "githubRepo": "conquERROR76/WireGrab",
-      "iconUrl": "https://raw.githubusercontent.com/conquERROR76/WireGrab/main/src-tauri/icons/128x128@2x.png",
+      "iconUrl": "/icons/wiregrab.png",
       "screenshots": [
         {
           "url": "https://raw.githubusercontent.com/conquERROR76/WireGrab/main/docs/images/desktop-ui.png",
@@ -397,7 +410,7 @@
             "en": "Windows 10 / 11 (64-bit) with WebView2."
           },
           "windowsDetection": {
-            "executableNames": ["WireGrab.exe", "WireGrab-Windows-x64.exe"],
+            "executableNames": ["WireGrab.exe", "WireGrab-Windows-x64.exe", "wiregrab.exe"],
             "registryDisplayNames": ["WireGrab"],
             "installFolderNames": ["WireGrab", "wiregrab"]
           },
@@ -447,7 +460,7 @@
           "platform": "android",
           "version": "0.2.0",
           "channel": "stable",
-          "sizeBytes": 17807446,
+          "sizeBytes": 17495983,
           "publishedAt": "2026-12-27T02:31:39Z",
           "releaseUrl": "https://github.com/conquERROR76/WireGrab/releases/tag/v0.2.0",
           "changelog": {
@@ -474,8 +487,8 @@
               "packageType": "apk",
               "fileName": "WireGrab-Android-arm64.apk",
               "url": "https://github.com/conquERROR76/WireGrab/releases/download/v0.2.0/WireGrab-Android-arm64.apk",
-              "sizeBytes": 17807446,
-              "sha256": "3f987de98aa6a0dc8a3e1a23d8172f305df9882712404d93bec0e537f840111a",
+              "sizeBytes": 17495983,
+              "sha256": "67d24076d67a943e1a00586e06c8716a783d2f7767db267aa07005977ff02567",
               "official": true
             }
           ]
@@ -491,8 +504,8 @@
         "en": "Driverless, anti-cheat friendly local DPI & encrypted DNS gateway."
       },
       "description": {
-        "tr": "Windows için Rust + Win32 Tray + WebView2 ile, Android için yerel ağ araçlarıyla tasarlanmış şifreli DNS ve ağ tanılama paketi. Windows ve Android farklı paket sürümlerine sahiptir.",
-        "en": "Encrypted DNS and network diagnostics suite built with Rust + Win32 Tray + WebView2 on Windows and native networking tools on Android. Windows and Android track independent package versions."
+        "tr": "Windows için Rust + Win32 Tray + WebView2 ile, Android için yerel ağ araçlarıyla tasarlanmış şifreli DNS, reklam engelleyici, sanal LAN ve ağ tanılama paketi.",
+        "en": "Encrypted DNS, ad blocker, virtual LAN, and network diagnostics suite built with Rust + Win32 Tray + WebView2 on Windows and native networking tools on Android."
       },
       "languages": ["tr", "en"],
       "repoUrl": "https://github.com/conquERROR76/sieve",
@@ -519,19 +532,19 @@
       "platforms": [
         {
           "platform": "windows",
-          "version": "1.0.0",
+          "version": "1.1.0",
           "channel": "stable",
-          "sizeBytes": 6809671,
-          "publishedAt": "2026-12-27T19:35:59Z",
-          "releaseUrl": "https://github.com/conquERROR76/sieve/releases/tag/v1.0.3",
+          "sizeBytes": 6957459,
+          "publishedAt": "2026-12-29T20:33:17Z",
+          "releaseUrl": "https://github.com/conquERROR76/sieve/releases/tag/v1.1.0",
           "changelog": {
             "tr": [
-              "Sürücüsüz Windows kurulum paketi (SieveSetup-v1.0.0.exe).",
-              "Şifreli DNS ve anti-cheat uyumlu yerel ağ geçidi."
+              "Sürücüsüz Windows kurulum paketi (SieveSetup-v1.1.0.exe).",
+              "Şifreli DNS, 27 DNS hız testi, reklam engelleyici ve uçtan uca şifreli Sanal LAN."
             ],
             "en": [
-              "Driverless Windows installer (SieveSetup-v1.0.0.exe).",
-              "Encrypted DNS and anti-cheat friendly local gateway."
+              "Driverless Windows installer (SieveSetup-v1.1.0.exe).",
+              "Encrypted DNS, 27-server DNS benchmark, ad blocker, and end-to-end encrypted Virtual LAN."
             ]
           },
           "requirements": {
@@ -539,7 +552,7 @@
             "en": "Windows 10 / 11 (64-bit). No kernel driver required."
           },
           "windowsDetection": {
-            "executableNames": ["sieve.exe", "Sieve.exe"],
+            "executableNames": ["sieve-ui.exe", "sieve-service.exe", "Sieve.exe", "sieve.exe"],
             "registryDisplayNames": ["Sieve", "Sieve NetTools"],
             "installFolderNames": ["Sieve", "sieve"]
           },
@@ -551,27 +564,27 @@
                 "en": "Windows Installer (.exe)"
               },
               "packageType": "installer",
-              "fileName": "SieveSetup-v1.0.0.exe",
-              "url": "https://github.com/conquERROR76/sieve/releases/download/v1.0.3/SieveSetup-v1.0.0.exe",
-              "sizeBytes": 6809671,
-              "sha256": "58221850c4d4f8e9393299e11a516d779560bde7516336e100ee23c37cc80c26",
+              "fileName": "SieveSetup-v1.1.0.exe",
+              "url": "https://github.com/conquERROR76/sieve/releases/download/v1.1.0/SieveSetup-v1.1.0.exe",
+              "sizeBytes": 6957459,
+              "sha256": "d1e99370f9d9f6b051ac929215ad70e0dcd316ebea581e9f3ea5b2f408e22ff3",
               "official": true
             }
           ]
         },
         {
           "platform": "android",
-          "version": "1.0.3",
+          "version": "1.1.0",
           "channel": "stable",
-          "sizeBytes": 23189425,
-          "publishedAt": "2026-12-27T19:35:59Z",
-          "releaseUrl": "https://github.com/conquERROR76/sieve/releases/tag/v1.0.3",
+          "sizeBytes": 24578804,
+          "publishedAt": "2026-12-29T20:33:17Z",
+          "releaseUrl": "https://github.com/conquERROR76/sieve/releases/tag/v1.1.0",
           "changelog": {
             "tr": [
-              "Android NetTools v1.0.3 APK ve SHA-256 doğrulama özeti."
+              "Android NetTools v1.1.0 APK ve SHA-256 doğrulama özeti."
             ],
             "en": [
-              "Android NetTools v1.0.3 APK with SHA-256 verification checksum."
+              "Android NetTools v1.1.0 APK with SHA-256 verification checksum."
             ]
           },
           "requirements": {
@@ -584,14 +597,14 @@
             {
               "id": "sieve-android-apk",
               "label": {
-                "tr": "Android APK (v1.0.3)",
-                "en": "Android APK (v1.0.3)"
+                "tr": "Android APK (v1.1.0)",
+                "en": "Android APK (v1.1.0)"
               },
               "packageType": "apk",
-              "fileName": "Sieve-NetTools-v1.0.3.apk",
-              "url": "https://github.com/conquERROR76/sieve/releases/download/v1.0.3/Sieve-NetTools-v1.0.3.apk",
-              "sizeBytes": 23189425,
-              "sha256": "1765b2f1978e45d343752c1999c6aed1ba09cfadcff543f826562b22f4c39a6c",
+              "fileName": "Sieve-NetTools-v1.1.0.apk",
+              "url": "https://github.com/conquERROR76/sieve/releases/download/v1.1.0/Sieve-NetTools-v1.1.0.apk",
+              "sizeBytes": 24578804,
+              "sha256": "d654f648b43196f5c982ed98963f51da84fe7c5a7a04f7f4c481dbd572b38307",
               "official": true
             }
           ]
@@ -635,19 +648,19 @@
       "platforms": [
         {
           "platform": "android",
-          "version": "0.2.0-alpha",
-          "channel": "alpha",
-          "sizeBytes": 19209630,
-          "publishedAt": "2026-12-27T14:01:17Z",
-          "releaseUrl": "https://github.com/conquERROR76/Lumora/releases/tag/v0.2.0-alpha",
+          "version": "1.0.0",
+          "channel": "stable",
+          "sizeBytes": 1423933,
+          "publishedAt": "2026-12-29T00:21:05Z",
+          "releaseUrl": "https://github.com/conquERROR76/Lumora/releases/tag/v1.0.0",
           "changelog": {
             "tr": [
-              "İlk genel alpha APK yayını (v0.2.0-alpha).",
-              "Uygulama kuralları, ışık düzenleyici ve AMOLED önizleme."
+              "Kararlı v1.0.0 Android APK yayını.",
+              "Sekiz ışık efekti, 12 telefon markası profili ve uygulama bazlı renk kuralları."
             ],
             "en": [
-              "First public alpha APK release (v0.2.0-alpha).",
-              "Per-app rules, light editor, and AMOLED preview."
+              "Stable v1.0.0 Android APK release.",
+              "Eight light effects, 12 device brand profiles, and per-app color rules."
             ]
           },
           "requirements": {
@@ -660,14 +673,14 @@
             {
               "id": "lumora-android-apk",
               "label": {
-                "tr": "Android Alpha APK",
-                "en": "Android Alpha APK"
+                "tr": "Android APK (v1.0.0)",
+                "en": "Android APK (v1.0.0)"
               },
               "packageType": "apk",
-              "fileName": "Lumora-v0.2.0-alpha-debug.apk",
-              "url": "https://github.com/conquERROR76/Lumora/releases/download/v0.2.0-alpha/Lumora-v0.2.0-alpha-debug.apk",
-              "sizeBytes": 19209630,
-              "sha256": "94a1a0b957cf6f6d515acee16d47e0b123cfb68d704384925d048d98d43db2fe",
+              "fileName": "Lumora-v1.0.0.apk",
+              "url": "https://github.com/conquERROR76/Lumora/releases/download/v1.0.0/Lumora-v1.0.0.apk",
+              "sizeBytes": 1423933,
+              "sha256": "ebde838e77b9f8c33024048fb10615b5eb80f78415038f9f2191b00e674207d2",
               "official": true
             }
           ]
@@ -679,17 +692,17 @@
       "name": "Rally of Anatolia",
       "category": "games",
       "summary": {
-        "tr": "Godot 4.8 ile geliştirilen, Türkçe/İngilizce kopilotlu ralli sürüş prototipi.",
-        "en": "Rally driving prototype built with Godot 4.8 featuring Turkish/English co-driver pace notes."
+        "tr": "Kemer'den Sarıkamış'a Türkçe/İngilizce kopilotlu ralli sürüş oyunu.",
+        "en": "Rally driving game from Kemer to Sarıkamış with Turkish/English co-driver pace notes."
       },
       "description": {
-        "tr": "Kemer etabıyla başlayan, 8 oyuncuya kadar bölünmüş ekran, mobil gamepad sunucusu ve otomatik kopilot çağrıları sunan ralli sürüş keşif sürümü. Henüz herkese açık çevrimiçi indirme bağlantısı yayımlanmadı.",
-        "en": "Discovery rally driving build starting on the Kemer stage, supporting up to 8-player split screen, mobile gamepad server, and automatic co-driver calls. No public online download link has been published yet."
+        "tr": "Kemer etabıyla başlayan, bölünmüş ekran, mobil gamepad sunucusu ve otomatik kopilot çağrıları sunan ralli sürüş keşif sürümü. Henüz herkese açık çevrimiçi indirme bağlantısı yayımlanmadı.",
+        "en": "Discovery rally driving build starting on the Kemer stage, supporting split screen, mobile gamepad server, and automatic co-driver calls. No public online download link has been published yet."
       },
       "languages": ["tr", "en"],
       "repoUrl": null,
       "githubRepo": null,
-      "iconUrl": null,
+      "iconUrl": "/icons/rally-of-anatolia.png",
       "screenshots": [],
       "platforms": [
         {
@@ -712,9 +725,14 @@
             "en": "Windows 10 / 11 (64-bit) with Vulkan / Direct3D 12 capable GPU."
           },
           "windowsDetection": {
-            "executableNames": ["Rally of Anatolia 0.2.exe", "RallyOfAnatolia.exe"],
-            "registryDisplayNames": ["Rally of Anatolia"],
-            "installFolderNames": ["Rally of Anatolia"]
+            "executableNames": [
+              "Rally of Anatolia.exe",
+              "Anadolu.exe",
+              "Rally of Anatolia 0.2.exe",
+              "RallyOfAnatolia.exe"
+            ],
+            "registryDisplayNames": ["Rally of Anatolia", "Rally of Anadolu"],
+            "installFolderNames": ["Rally of Anatolia", "RallyOfAnadoluUE", "Anadolu"]
           },
           "downloads": [
             {
@@ -724,7 +742,7 @@
                 "en": "Windows Discovery Build (Not yet published online)"
               },
               "packageType": "portable",
-              "fileName": "Rally of Anatolia 0.2.exe",
+              "fileName": "Rally of Anatolia.exe",
               "url": null,
               "sizeBytes": null,
               "sha256": null,
@@ -868,18 +886,18 @@
       "iconUrl": "/icons/v-control.svg",
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/conquERROR76/V-Control/main/docs/images/demo-tr.png",
+          "url": "https://raw.githubusercontent.com/conquERROR76/V-Control/main/docs/images/fans-v003.png",
           "caption": {
-            "tr": "V-Control ana kontrol paneli",
-            "en": "V-Control main dashboard"
+            "tr": "V-Control fan eğrisi kontrolü",
+            "en": "V-Control fan curve control"
           },
           "platform": "windows"
         },
         {
-          "url": "https://raw.githubusercontent.com/conquERROR76/V-Control/main/docs/images/demo-unbloathp.png",
+          "url": "https://raw.githubusercontent.com/conquERROR76/V-Control/main/docs/images/profiles-v003.png",
           "caption": {
-            "tr": "UnbloatHP servis yöneticisi",
-            "en": "UnbloatHP service manager"
+            "tr": "Güç ve performans profilleri",
+            "en": "Power and performance profiles"
           },
           "platform": "windows"
         }
@@ -944,7 +962,7 @@
       "languages": ["tr", "en"],
       "repoUrl": "https://github.com/conquERROR76/SparkNote",
       "githubRepo": "conquERROR76/SparkNote",
-      "iconUrl": "https://raw.githubusercontent.com/conquERROR76/SparkNote/main/docs/images/logo.svg",
+      "iconUrl": "/icons/sparknote.svg",
       "screenshots": [
         {
           "url": "https://raw.githubusercontent.com/conquERROR76/SparkNote/main/docs/images/phone-home.png",
@@ -1041,6 +1059,120 @@
               "url": "https://github.com/conquERROR76/SparkNote/releases/download/v0.7.0/SparkNote-v0.7.0.apk",
               "sizeBytes": 3493612,
               "sha256": "ecb57157e65587735b1d224d5d65c0d1f4bc4bcd814f3867e9dc390e53a8dcad",
+              "official": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "addslide",
+      "name": "AddSlide",
+      "category": "apps",
+      "summary": {
+        "tr": "QR kodla şifreli dosya aktarımı, ders tahtası ve sunum kumandası. Aynı ağda olman gerekmiyor.",
+        "en": "Encrypted cross-network file transfer, teaching board, and presentation remote via QR code."
+      },
+      "description": {
+        "tr": "Tara. Bağlan. Sun. Aynı ağa bağlı olmadan QR kodla şifreli dosya aktarımı, 8 telefona kadar Grup Slaytı modu, PDF/PPTX/video/ses sunumu, ders tahtası ve 20 dil desteği sunar (addslide.com).",
+        "en": "Scan. Connect. Present. Cross-network encrypted file transfer via QR code, up to 8-phone Group Slide mode, PDF/PPTX/video/audio presentation, teaching board, and 20 languages (addslide.com)."
+      },
+      "languages": ["tr", "en"],
+      "repoUrl": "https://github.com/conquERROR76/addslide-releases",
+      "githubRepo": "conquERROR76/addslide-releases",
+      "iconUrl": "/icons/addslide.svg",
+      "screenshots": [],
+      "platforms": [
+        {
+          "platform": "windows",
+          "version": "1.0.0",
+          "channel": "stable",
+          "sizeBytes": 133138341,
+          "publishedAt": "2026-12-30T01:59:36Z",
+          "releaseUrl": "https://github.com/conquERROR76/addslide-releases/releases/tag/v1.0.0",
+          "changelog": {
+            "tr": [
+              "Grup Slaytı Modu (8 telefona kadar), Evrensel Kodek Motoru ve 444 üniversite teması.",
+              "Windows Setup ve Taşınabilir (.exe) sürümleri; çevrimdışı ders tahtası ve kütüphane."
+            ],
+            "en": [
+              "Group Slide mode (up to 8 phones), Universal Codec Engine, and 444 university themes.",
+              "Windows Setup and Portable (.exe) builds with offline teaching board and library."
+            ]
+          },
+          "requirements": {
+            "tr": "Windows 10 / 11 (64-bit).",
+            "en": "Windows 10 / 11 (64-bit)."
+          },
+          "windowsDetection": {
+            "executableNames": ["AddSlide.exe", "AddSlide-1.0.0-Portable.exe"],
+            "registryDisplayNames": ["AddSlide"],
+            "installFolderNames": ["AddSlide", "addslide"]
+          },
+          "downloads": [
+            {
+              "id": "addslide-win-setup",
+              "label": {
+                "tr": "Windows Kurulum (.exe)",
+                "en": "Windows Installer (.exe)"
+              },
+              "packageType": "installer",
+              "fileName": "AddSlide-1.0.0-Setup.exe",
+              "url": "https://github.com/conquERROR76/addslide-releases/releases/download/v1.0.0/AddSlide-1.0.0-Setup.exe",
+              "sizeBytes": 133138341,
+              "sha256": "80cd9d49162442064f48bf5c916f47d18fec7a29938c80620a6517ba6bd45c53",
+              "official": true
+            },
+            {
+              "id": "addslide-win-portable",
+              "label": {
+                "tr": "Windows Taşınabilir (.exe)",
+                "en": "Windows Portable (.exe)"
+              },
+              "packageType": "portable",
+              "fileName": "AddSlide-1.0.0-Portable.exe",
+              "url": "https://github.com/conquERROR76/addslide-releases/releases/download/v1.0.0/AddSlide-1.0.0-Portable.exe",
+              "sizeBytes": 121721472,
+              "sha256": "ac59578561e739183e75dacfb9913bae5752c9c251643a63d97b3027be45dc12",
+              "official": true
+            }
+          ]
+        },
+        {
+          "platform": "android",
+          "version": "1.0.0",
+          "channel": "stable",
+          "sizeBytes": 74799509,
+          "publishedAt": "2026-12-30T01:59:36Z",
+          "releaseUrl": "https://github.com/conquERROR76/addslide-releases/releases/tag/v1.0.0",
+          "changelog": {
+            "tr": [
+              "Dahili QR tarayıcı, sunum kumandası, ders tahtası, belge tarama ve 20 dil desteği.",
+              "Android APK sürümü (AddSlide-v1.0.0.apk)."
+            ],
+            "en": [
+              "Built-in QR scanner, presentation remote, teaching board, document scan, and 20 languages.",
+              "Android APK release (AddSlide-v1.0.0.apk)."
+            ]
+          },
+          "requirements": {
+            "tr": "Android 8.0 ve üzeri.",
+            "en": "Android 8.0 or higher."
+          },
+          "windowsDetection": null,
+          "androidPackageName": "com.bykyo.addslide",
+          "downloads": [
+            {
+              "id": "addslide-android-apk",
+              "label": {
+                "tr": "Android APK (AddSlide-v1.0.0.apk)",
+                "en": "Android APK (AddSlide-v1.0.0.apk)"
+              },
+              "packageType": "apk",
+              "fileName": "AddSlide-v1.0.0.apk",
+              "url": "https://github.com/conquERROR76/addslide-releases/releases/download/v1.0.0/AddSlide-v1.0.0.apk",
+              "sizeBytes": 74799509,
+              "sha256": "074bbb6a2107d9b1508b21d006af07ed0ba1b9af0f31646eef15618b91061cb1",
               "official": true
             }
           ]

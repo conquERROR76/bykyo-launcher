@@ -136,7 +136,7 @@ async fn download_and_verify_package(
     emit_progress("downloading", 0, -1);
 
     let client = reqwest::Client::builder()
-        .user_agent("bykyo-launcher/0.1.0")
+        .user_agent("bykyo-launcher/0.2.0")
         .build()
         .map_err(|e| format!("HTTP client error: {e}"))?;
 

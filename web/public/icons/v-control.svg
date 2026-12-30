@@ -1,11 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="V-Control">
-  <rect width="512" height="512" rx="112" fill="#0D0D0F" stroke="#282832" stroke-width="14" />
-  <path
-    d="M128 136 L256 388 L384 136"
-    fill="none"
-    stroke="#FFDD00"
-    stroke-width="64"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 100 100"><path fill="none" stroke="#F5F6FA" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M61.27 4.78A46.6 46.6 0 0 1 94.79 62.84"/><path fill="none" stroke="#F5F6FA" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M83.52 82.37A46.6 46.6 0 0 1 16.48 82.37"/><path fill="none" stroke="#F5F6FA" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M5.21 62.84A46.6 46.6 0 0 1 38.73 4.78"/><g transform="translate(9.000 9.000) scale(0.8200)"><g transform="rotate(-9.0 50 50)"><path fill="#F5F6FA" d="M40 25Q37 9 51 4Q68 4 81 17Q59 13 56 25Z"/></g><g transform="rotate(51.0 50 50)"><path fill="#F5F6FA" d="M40 25Q37 9 51 4Q68 4 81 17Q59 13 56 25Z"/></g><g transform="rotate(111.0 50 50)"><path fill="#F5F6FA" d="M40 25Q37 9 51 4Q68 4 81 17Q59 13 56 25Z"/></g><g transform="rotate(171.0 50 50)"><path fill="#F5F6FA" d="M40 25Q37 9 51 4Q68 4 81 17Q59 13 56 25Z"/></g><g transform="rotate(231.0 50 50)"><path fill="#F5F6FA" d="M40 25Q37 9 51 4Q68 4 81 17Q59 13 56 25Z"/></g><g transform="rotate(291.0 50 50)"><path fill="#F5F6FA" d="M40 25Q37 9 51 4Q68 4 81 17Q59 13 56 25Z"/></g></g><g transform="translate(32.000 34.000) scale(0.3600)"><path fill="#FFDD00" d="M0 25H33L50 42L67 25H100L50 75Z"/></g></svg>

@@ -28,11 +28,11 @@ export const AboutView: React.FC<AboutViewProps> = ({ t, catalogGeneratedAt }) =
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
           <img
             src="/brand/bykyo_launcher_icon.svg"
-            alt="bykyo Launcher"
+            alt="bykyo. launcher"
             style={{ height: 48, width: 48, borderRadius: 12 }}
           />
           <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-            <strong style={{ fontSize: 18, color: 'var(--text)' }}>bykyo Launcher</strong>
+            <strong style={{ fontSize: 18, color: 'var(--text)' }}>bykyo. launcher</strong>
             <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>
               GitHub Live Sync · conquERROR76
             </span>
@@ -42,7 +42,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ t, catalogGeneratedAt }) =
         <div className="detail-grid">
           <div className="metric-box">
             <div className="metric-label">{t.about.versionLabel}</div>
-            <div className="metric-value">v0.1.0</div>
+            <div className="metric-value">v0.2.0</div>
           </div>
           <div className="metric-box">
             <div className="metric-label">{t.about.runtimeLabel}</div>

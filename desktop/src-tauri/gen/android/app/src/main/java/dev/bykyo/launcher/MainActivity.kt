@@ -244,7 +244,7 @@ class MainActivity : TauriActivity() {
               instanceFollowRedirects = false
               connectTimeout = 20000
               readTimeout = 60000
-              setRequestProperty("User-Agent", "bykyo-launcher/0.1.0")
+              setRequestProperty("User-Agent", "bykyo-launcher/0.2.0")
             }
             val code = conn.responseCode
             if (code in 300..399 && redirects < 6) {

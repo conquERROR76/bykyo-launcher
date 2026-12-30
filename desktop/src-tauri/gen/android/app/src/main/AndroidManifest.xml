@@ -10,6 +10,9 @@
         <package android:name="com.bykyo.lumora" />
         <package android:name="com.sieve.android" />
         <package android:name="com.anatolia.rally" />
+        <package android:name="com.bykyo.sparknote" />
+        <package android:name="com.bykyo.sparknote.dev" />
+        <package android:name="com.bykyo.addslide" />
     </queries>
 
     <!-- AndroidTV support -->

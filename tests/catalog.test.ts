@@ -19,9 +19,10 @@ describe('bykyo. launcher catalog schema & real release verification', () => {
     expect(catalog.items.length).toBeGreaterThanOrEqual(6);
   });
 
-  it('includes verified Clawd family and game entries', () => {
+  it('includes verified Clawd family, game, and AddSlide entries with local icons on disk', () => {
     const clawd = catalog.items.find((i) => i.id === 'clawd-desktop');
     const game = catalog.items.find((i) => i.id === 'rally-of-anatolia');
+    const addslide = catalog.items.find((i) => i.id === 'addslide');
 
     expect(clawd).toBeDefined();
     expect(clawd?.category).toBe('clawd');
@@ -29,6 +30,16 @@ describe('bykyo. launcher catalog schema & real release verification', () => {
 
     expect(game).toBeDefined();
     expect(game?.category).toBe('games');
+
+    expect(addslide).toBeDefined();
+    expect(addslide?.name).toBe('AddSlide');
+    expect(addslide?.githubRepo).toBe('conquERROR76/addslide-releases');
+
+    for (const item of catalog.items) {
+      expect(item.iconUrl, `${item.id} should define a local iconUrl`).toMatch(
+        /^\/icons\/[a-z0-9-]+\.(svg|png)$/
+      );
+    }
   });
 
   it('rejects invalid sha256 digests and non-https download URLs', () => {
@@ -44,21 +55,25 @@ describe('bykyo. launcher catalog schema & real release verification', () => {
 });
 
 describe('PC vs Mobile version differences, missing links, and platform fallback', () => {
-  it('tracks independent PC (Windows) and Mobile (Android) versions for Sieve NetTools', () => {
-    const sieve = catalog.items.find((i) => i.id === 'sieve-nettools')!;
-    const winRelease = getPlatformRelease(sieve, 'windows');
-    const androidRelease = getPlatformRelease(sieve, 'android');
+  it('tracks independent PC (Windows) and Mobile (Android) versions cleanly', () => {
+    const sieve = structuredClone(catalog.items.find((i) => i.id === 'sieve-nettools')!);
+    const winRelease = getPlatformRelease(sieve, 'windows')!;
+    const androidRelease = getPlatformRelease(sieve, 'android')!;
 
-    expect(winRelease?.version).toBe('1.0.0');
-    expect(androidRelease?.version).toBe('1.0.3');
-    expect(compareVersions(winRelease!.version, androidRelease!.version)).toBe(-1);
+    expect(winRelease.version).toBe('1.1.0');
+    expect(androidRelease.version).toBe('1.1.0');
+
+    // Simulate diverging PC vs Mobile versions and verify independent resolution
+    winRelease.version = '1.0.0';
+    androidRelease.version = '1.1.0';
+    expect(compareVersions(winRelease.version, androidRelease.version)).toBe(-1);
 
     const winAction = resolveAppAction(sieve, 'windows', {});
     const androidAction = resolveAppAction(sieve, 'android', {});
     expect(winAction.kind).toBe('download');
     expect(winAction.latestVersion).toBe('1.0.0');
     expect(androidAction.kind).toBe('download');
-    expect(androidAction.latestVersion).toBe('1.0.3');
+    expect(androidAction.latestVersion).toBe('1.1.0');
   });
 
   it('handles missing download links honestly without guessing URLs', () => {
@@ -101,13 +116,13 @@ describe('PC vs Mobile version differences, missing links, and platform fallback
     const updateAction = resolveAppAction(sitedock, 'windows', outdatedInstalled);
     expect(updateAction.kind).toBe('update');
     expect(updateAction.installedVersion).toBe('0.1.5');
-    expect(updateAction.latestVersion).toBe('0.2.0');
+    expect(updateAction.latestVersion).toBe('0.2.1');
 
     const currentInstalled: Record<string, InstalledAppRecord> = {
       sitedock: {
         appId: 'sitedock',
         platform: 'windows',
-        installedVersion: '0.2.0',
+        installedVersion: '0.2.1',
         executablePath: 'C:\\Apps\\SiteDock\\SiteDock.exe',
         installSource: 'managed',
       },

@@ -1,6 +1,6 @@
 [package]
 name = "bykyo-launcher"
-version = "0.1.0"
+version = "0.2.0"
 description = "bykyo. launcher — Clawd, oyunlar, uygulamalar ve yapay zekâ araçları için tek doğrulanmış katalog."
 authors = ["bykyo."]
 edition = "2021"
