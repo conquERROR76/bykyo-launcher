@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-28T04:30:00Z",
+  "generatedAt": "2026-12-30T01:25:00Z",
   "items": [
     {
       "id": "clawd-desktop",
@@ -780,22 +780,39 @@
         "en": "Independent profile cloning and reusable Windows Sandbox environment manager for Windows 11 apps."
       },
       "description": {
-        "tr": "Hafif klon profilleri, tam izole Windows Sandbox şablonları, sağ tık menüsü entegrasyonu, AES-256 şifreli profil yedekleme ve 5 dil desteği sunan Windows 11 masaüstü uygulaması. Henüz herkese açık çevrimiçi indirme paketi yayımlanmadı.",
-        "en": "Windows 11 desktop app offering lightweight profile clones, isolated reusable Windows Sandbox templates, context-menu integration, AES-256 encrypted profile backups, and 5-language UI. No public online release package has been published yet."
+        "tr": "Hafif klon profilleri, tam izole Windows Sandbox şablonları, sağ tık menüsü entegrasyonu, AES-256 şifreli profil yedekleme ve çoklu dil desteği sunan Windows 11 masaüstü uygulaması.",
+        "en": "Windows 11 desktop app offering lightweight profile clones, isolated reusable Windows Sandbox templates, context-menu integration, AES-256 encrypted profile backups, and multi-language UI."
       },
       "languages": ["tr", "en"],
-      "repoUrl": null,
-      "githubRepo": null,
+      "repoUrl": "https://github.com/conquERROR76/Katvera",
+      "githubRepo": "conquERROR76/Katvera",
       "iconUrl": "/icons/katvera.svg",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/conquERROR76/Katvera/main/docs/images/screen-clones.png",
+          "caption": {
+            "tr": "Katvera profil klonları ekranı",
+            "en": "Katvera profile clones screen"
+          },
+          "platform": "windows"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/conquERROR76/Katvera/main/docs/images/screen-designer.png",
+          "caption": {
+            "tr": "Katvera ortam tasarımcısı",
+            "en": "Katvera environment designer"
+          },
+          "platform": "windows"
+        }
+      ],
       "platforms": [
         {
           "platform": "windows",
-          "version": "0.2.0",
-          "channel": "beta",
-          "sizeBytes": null,
-          "publishedAt": null,
-          "releaseUrl": null,
+          "version": "0.0.2",
+          "channel": "stable",
+          "sizeBytes": 54063279,
+          "publishedAt": "2026-12-29T14:40:00Z",
+          "releaseUrl": "https://github.com/conquERROR76/Katvera/releases/tag/v0.0.2",
           "changelog": {
             "tr": [
               "Hafif klon profilleri, kalıcı sandbox klonları ve hazır uygulamalı Windows Sandbox şablonları.",
@@ -817,16 +834,16 @@
           },
           "downloads": [
             {
-              "id": "katvera-win-pending",
+              "id": "katvera-win-setup",
               "label": {
-                "tr": "Windows 11 Kurulum Paketi (Henüz çevrimiçi yayımlanmadı)",
-                "en": "Windows 11 Installer (Not yet published online)"
+                "tr": "Windows Kurulum (.exe)",
+                "en": "Windows Installer (.exe)"
               },
               "packageType": "installer",
-              "fileName": "Katvera-Setup-0.2.0.exe",
-              "url": null,
-              "sizeBytes": null,
-              "sha256": null,
+              "fileName": "Katvera-Setup-0.0.2.exe",
+              "url": "https://github.com/conquERROR76/Katvera/releases/download/v0.0.2/Katvera-Setup-0.0.2.exe",
+              "sizeBytes": 54063279,
+              "sha256": "f1203bd7fe4830944bdcbc1118ca46bf88a697ef80bdd40128944f8b4cc0f289",
               "official": true
             }
           ]
@@ -842,30 +859,47 @@
         "en": "Driverless, ultra-lightweight Rust system & HP service manager (UnbloatHP) for HP OMEN, Victus, and HP laptops."
       },
       "description": {
-        "tr": "WinRing0 veya özel kernel sürücüsü olmadan yalnızca WMI + NVML ile çalışan, UnbloatHP tek tıkla servis yönetimi + geri alma (Rollback) ve OMEN tuşu devralma sunan ultra hafif Windows uygulaması. Henüz herkese açık çevrimiçi indirme paketi yayımlanmadı.",
-        "en": "Ultra-lightweight Windows utility using only WMI + NVML with zero kernel drivers, offering UnbloatHP one-click service management with rollback and native OMEN key handling. No public online release package has been published yet."
+        "tr": "WinRing0 veya özel kernel sürücüsü olmadan yalnızca WMI + NVML ile çalışan, fan eğrileri, güç profilleri, Hall sensörü testleri ve UnbloatHP tek tıkla servis yönetimi + geri alma (Rollback) sunan ultra hafif Windows uygulaması.",
+        "en": "Ultra-lightweight Windows utility using only WMI + NVML with zero kernel drivers, offering fan curves, power profiles, Hall sensor tests, and UnbloatHP one-click service management with rollback."
       },
       "languages": ["tr", "en"],
-      "repoUrl": null,
-      "githubRepo": null,
+      "repoUrl": "https://github.com/conquERROR76/V-Control",
+      "githubRepo": "conquERROR76/V-Control",
       "iconUrl": "/icons/v-control.svg",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/conquERROR76/V-Control/main/docs/images/demo-tr.png",
+          "caption": {
+            "tr": "V-Control ana kontrol paneli",
+            "en": "V-Control main dashboard"
+          },
+          "platform": "windows"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/conquERROR76/V-Control/main/docs/images/demo-unbloathp.png",
+          "caption": {
+            "tr": "UnbloatHP servis yöneticisi",
+            "en": "UnbloatHP service manager"
+          },
+          "platform": "windows"
+        }
+      ],
       "platforms": [
         {
           "platform": "windows",
-          "version": "0.1.0-dev",
-          "channel": "prototype",
-          "sizeBytes": null,
-          "publishedAt": null,
-          "releaseUrl": null,
+          "version": "0.0.5",
+          "channel": "stable",
+          "sizeBytes": 1362107,
+          "publishedAt": "2026-12-29T21:14:53Z",
+          "releaseUrl": "https://github.com/conquERROR76/V-Control/releases/tag/v0.0.5",
           "changelog": {
             "tr": [
               "UnbloatHP evrensel HP servis yöneticisi, anlık görüntü (Snapshot) ve tek tıkla Rollback.",
-              "Native Rust arayüz, OMEN tuşu yakalama ve anakart güvenlik veritabanı."
+              "Native Rust arayüz, fan eğrileri, güç profilleri ve anakart güvenlik veritabanı."
             ],
             "en": [
               "UnbloatHP universal HP service manager with Snapshot and one-click Rollback.",
-              "Native Rust UI, OMEN key interception, and board safety database."
+              "Native Rust UI, fan curves, power profiles, and board safety database."
             ]
           },
           "requirements": {
@@ -879,16 +913,134 @@
           },
           "downloads": [
             {
-              "id": "v-control-win-pending",
+              "id": "v-control-win-zip",
               "label": {
-                "tr": "Windows Paketi (Henüz çevrimiçi yayımlanmadı)",
-                "en": "Windows Package (Not yet published online)"
+                "tr": "Windows Arşiv / Taşınabilir (.zip)",
+                "en": "Windows Archive / Portable (.zip)"
               },
               "packageType": "portable",
-              "fileName": "V-Control-Windows-x64.zip",
-              "url": null,
-              "sizeBytes": null,
-              "sha256": null,
+              "fileName": "V-Control-v0.0.5-windows-x64.zip",
+              "url": "https://github.com/conquERROR76/V-Control/releases/download/v0.0.5/V-Control-v0.0.5-windows-x64.zip",
+              "sizeBytes": 1362107,
+              "sha256": "26374995a9c148c44d76487b3192bce1660c84f61e32f2a51a80de0e0adc42f8",
+              "official": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sparknote",
+      "name": "SparkNote",
+      "category": "apps",
+      "summary": {
+        "tr": "Çevrimdışı, şifreli, kalem, ses ve Google Drive destekli bykyo not uygulaması.",
+        "en": "Offline-first encrypted notebook with stylus, audio, and Google Drive sync."
+      },
+      "description": {
+        "tr": "Android telefon, tablet ve Windows için çevrimdışı çalışan, uçtan uca şifreli, tuval çizimi, ses stüdyosu ve Google Drive senkronizasyonu sunan not uygulaması.",
+        "en": "Offline-first encrypted notebook for Android phones, tablets, and Windows featuring canvas drawing, audio studio, and Google Drive sync."
+      },
+      "languages": ["tr", "en"],
+      "repoUrl": "https://github.com/conquERROR76/SparkNote",
+      "githubRepo": "conquERROR76/SparkNote",
+      "iconUrl": "https://raw.githubusercontent.com/conquERROR76/SparkNote/main/docs/images/logo.svg",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/conquERROR76/SparkNote/main/docs/images/phone-home.png",
+          "caption": {
+            "tr": "SparkNote Android ana ekranı",
+            "en": "SparkNote Android home screen"
+          },
+          "platform": "android"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/conquERROR76/SparkNote/main/docs/images/tablet-editor.png",
+          "caption": {
+            "tr": "SparkNote tablet düzenleyici",
+            "en": "SparkNote tablet editor"
+          },
+          "platform": "android"
+        }
+      ],
+      "platforms": [
+        {
+          "platform": "windows",
+          "version": "0.7.0",
+          "channel": "stable",
+          "sizeBytes": 75657729,
+          "publishedAt": "2026-12-29T19:45:07Z",
+          "releaseUrl": "https://github.com/conquERROR76/SparkNote/releases/tag/v0.7.0",
+          "changelog": {
+            "tr": [
+              "Windows taşınabilir sürüm (SparkNote-v0.7.0-win-portable.exe).",
+              "Çevrimdışı şifreli notlar, çizim tuvali ve Google Drive yedekleme."
+            ],
+            "en": [
+              "Windows portable release (SparkNote-v0.7.0-win-portable.exe).",
+              "Offline encrypted notes, drawing canvas, and Google Drive backup."
+            ]
+          },
+          "requirements": {
+            "tr": "Windows 10 / 11 (64-bit).",
+            "en": "Windows 10 / 11 (64-bit)."
+          },
+          "windowsDetection": {
+            "executableNames": ["SparkNote.exe", "SparkNote-v0.7.0-win-portable.exe"],
+            "registryDisplayNames": ["SparkNote"],
+            "installFolderNames": ["SparkNote", "sparknote"]
+          },
+          "downloads": [
+            {
+              "id": "sparknote-win-portable",
+              "label": {
+                "tr": "Windows Taşınabilir (.exe)",
+                "en": "Windows Portable (.exe)"
+              },
+              "packageType": "portable",
+              "fileName": "SparkNote-v0.7.0-win-portable.exe",
+              "url": "https://github.com/conquERROR76/SparkNote/releases/download/v0.7.0/SparkNote-v0.7.0-win-portable.exe",
+              "sizeBytes": 75657729,
+              "sha256": "a796ab356a3ee3d96107c069267039150540859d8d9d0fdbdc70e837da1568d3",
+              "official": true
+            }
+          ]
+        },
+        {
+          "platform": "android",
+          "version": "0.7.0",
+          "channel": "stable",
+          "sizeBytes": 3493612,
+          "publishedAt": "2026-12-29T19:45:07Z",
+          "releaseUrl": "https://github.com/conquERROR76/SparkNote/releases/tag/v0.7.0",
+          "changelog": {
+            "tr": [
+              "Android APK sürümü (SparkNote-v0.7.0.apk).",
+              "Kalem/çizim tuvali, ses stüdyosu ve çevrimdışı şifreli depolama."
+            ],
+            "en": [
+              "Android APK release (SparkNote-v0.7.0.apk).",
+              "Stylus drawing canvas, audio studio, and offline encrypted storage."
+            ]
+          },
+          "requirements": {
+            "tr": "Android 8.0 ve üzeri.",
+            "en": "Android 8.0 or higher."
+          },
+          "windowsDetection": null,
+          "androidPackageName": "com.bykyo.sparknote",
+          "downloads": [
+            {
+              "id": "sparknote-android-apk",
+              "label": {
+                "tr": "Android APK (SparkNote-v0.7.0.apk)",
+                "en": "Android APK (SparkNote-v0.7.0.apk)"
+              },
+              "packageType": "apk",
+              "fileName": "SparkNote-v0.7.0.apk",
+              "url": "https://github.com/conquERROR76/SparkNote/releases/download/v0.7.0/SparkNote-v0.7.0.apk",
+              "sizeBytes": 3493612,
+              "sha256": "ecb57157e65587735b1d224d5d65c0d1f4bc4bcd814f3867e9dc390e53a8dcad",
               "official": true
             }
           ]
