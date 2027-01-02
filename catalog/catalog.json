@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-30T11:20:00Z",
+  "generatedAt": "2027-01-02T07:56:44Z",
   "items": [
     {
       "id": "clawd-desktop",
@@ -120,19 +120,19 @@
       "platforms": [
         {
           "platform": "windows",
-          "version": "1.3.0",
+          "version": "1.3.1",
           "channel": "stable",
-          "sizeBytes": 18577492,
-          "publishedAt": "2026-12-28T23:13:32Z",
-          "releaseUrl": "https://github.com/conquERROR76/clawd-ekran/releases/tag/v1.3",
+          "sizeBytes": 18518448,
+          "publishedAt": "2027-01-02T07:56:28Z",
+          "releaseUrl": "https://github.com/conquERROR76/clawd-ekran/releases/tag/v1.3.1",
           "changelog": {
             "tr": [
-              "ClawdPad Studio v1.3 Windows taşınabilir paketi.",
+              "ClawdPad Studio v1.3.1 Windows taşınabilir paketi.",
               "4 yönlü ekran modu, uçak/deprem radarı ve T3 Code aktif yazışma takibi.",
               "3D Vinyl Spotify oynatıcı ve 4 genel ekran teması."
             ],
             "en": [
-              "ClawdPad Studio v1.3 Windows portable package.",
+              "ClawdPad Studio v1.3.1 Windows portable package.",
               "4-way screen orientation, flight/earthquake radar, and T3 Code session tracking.",
               "3D Vinyl Spotify player and 4 global display themes."
             ]
@@ -154,28 +154,24 @@
                 "en": "ClawdPad Studio Windows Portable (.zip)"
               },
               "packageType": "portable",
-              "fileName": "ClawdPad_Studio_v1.3_Windows_Portable.zip",
-              "url": "https://github.com/conquERROR76/clawd-ekran/releases/download/v1.3/ClawdPad_Studio_v1.3_Windows_Portable.zip",
-              "sizeBytes": 18577492,
-              "sha256": "b5f794d9fe69d8b928d57cab29755e63f38b09b97de70fb8397e4f5b0ab5628d",
+              "fileName": "ClawdPad_Studio_v1.3.1_Windows_Portable.zip",
+              "url": "https://github.com/conquERROR76/clawd-ekran/releases/download/v1.3.1/ClawdPad_Studio_v1.3.1_Windows_Portable.zip",
+              "sizeBytes": 18518448,
+              "sha256": "aa82ffffcf561e950a2375c0c269228fe26faa81525d1fc4c940c65275aa3002",
               "official": true
             }
           ]
         },
         {
           "platform": "esp32",
-          "version": "1.3.0",
+          "version": "1.3.1",
           "channel": "stable",
-          "sizeBytes": 1332256,
-          "publishedAt": "2026-12-28T23:13:32Z",
-          "releaseUrl": "https://github.com/conquERROR76/clawd-ekran/releases/tag/v1.3",
+          "sizeBytes": 1332016,
+          "publishedAt": "2027-01-02T07:56:28Z",
+          "releaseUrl": "https://github.com/conquERROR76/clawd-ekran/releases/tag/v1.3.1",
           "changelog": {
-            "tr": [
-              "CYD tek USB, CYD çift USB (2USB) ve ters renk paneli için ayrı v1.3 .bin yazılımları."
-            ],
-            "en": [
-              "Dedicated v1.3 .bin firmware builds for CYD single-USB, CYD 2USB, and inverted-color displays."
-            ]
+            "tr": ["CYD tek USB, CYD çift USB (2USB) ve ters renk paneli için ayrı v1.3.1 .bin yazılımları."],
+            "en": ["Dedicated v1.3.1 .bin firmware builds for CYD single-USB, CYD 2USB, and inverted-color displays."]
           },
           "requirements": {
             "tr": "ESP32-2432S028R (Cheap Yellow Display 2.8\").",
@@ -190,10 +186,10 @@
                 "en": "CYD Standard Firmware (.bin)"
               },
               "packageType": "firmware",
-              "fileName": "clawdpad_cyd_v1.3.bin",
-              "url": "https://github.com/conquERROR76/clawd-ekran/releases/download/v1.3/clawdpad_cyd_v1.3.bin",
-              "sizeBytes": 1332256,
-              "sha256": "d027521bfff8888cb48c05837a656013f3ea62132c78bb30d0884ae2a42f5458",
+              "fileName": "clawdpad_cyd_v1.3.1.bin",
+              "url": "https://github.com/conquERROR76/clawd-ekran/releases/download/v1.3.1/clawdpad_cyd_v1.3.1.bin",
+              "sizeBytes": 1332016,
+              "sha256": "a489a30d14e2b0062fc618546b9c476818f20ce22d34f881dd32e3afa05703a7",
               "official": true
             },
             {
@@ -203,10 +199,10 @@
                 "en": "CYD 2USB Firmware (.bin)"
               },
               "packageType": "firmware",
-              "fileName": "clawdpad_cyd2usb_v1.3.bin",
-              "url": "https://github.com/conquERROR76/clawd-ekran/releases/download/v1.3/clawdpad_cyd2usb_v1.3.bin",
-              "sizeBytes": 1332160,
-              "sha256": "e66618f7182b52364e12c9d01233bde2f9be356a3f2f11a6c0a7a32c32fc946d",
+              "fileName": "clawdpad_cyd2usb_v1.3.1.bin",
+              "url": "https://github.com/conquERROR76/clawd-ekran/releases/download/v1.3.1/clawdpad_cyd2usb_v1.3.1.bin",
+              "sizeBytes": 1331936,
+              "sha256": "16881836e1bf9c293680c5c6b962708d52d5f444463fbf3c1bd2d04b26a8d1ac",
               "official": true
             },
             {
@@ -216,10 +212,10 @@
                 "en": "CYD Inverted Color Firmware (.bin)"
               },
               "packageType": "firmware",
-              "fileName": "clawdpad_cyd_inv_v1.3.bin",
-              "url": "https://github.com/conquERROR76/clawd-ekran/releases/download/v1.3/clawdpad_cyd_inv_v1.3.bin",
-              "sizeBytes": 1332256,
-              "sha256": "c43e4a9a44dacfe087d422bee3c5cca824e18af7be9403242faab3e110e10908",
+              "fileName": "clawdpad_cyd_inv_v1.3.1.bin",
+              "url": "https://github.com/conquERROR76/clawd-ekran/releases/download/v1.3.1/clawdpad_cyd_inv_v1.3.1.bin",
+              "sizeBytes": 1332032,
+              "sha256": "f06074ace78c91ee180ac816d41bdcf239d0cbe8323b0b69828094a16905137a",
               "official": true
             }
           ]
@@ -263,11 +259,11 @@
       "platforms": [
         {
           "platform": "windows",
-          "version": "0.2.1",
+          "version": "0.2.2",
           "channel": "stable",
-          "sizeBytes": 3884683,
-          "publishedAt": "2026-12-29T05:47:58Z",
-          "releaseUrl": "https://github.com/conquERROR76/SiteDock/releases/tag/v0.2.1",
+          "sizeBytes": 3881375,
+          "publishedAt": "2027-01-02T07:53:36Z",
+          "releaseUrl": "https://github.com/conquERROR76/SiteDock/releases/tag/v0.2.2",
           "changelog": {
             "tr": [
               "Windows kurulum paketi (Setup) ve taşınabilir tek dosya (.exe) desteği.",
@@ -295,10 +291,10 @@
                 "en": "Windows Installer (x64 Setup)"
               },
               "packageType": "installer",
-              "fileName": "SiteDock-Setup-0.2.1-x64.exe",
-              "url": "https://github.com/conquERROR76/SiteDock/releases/download/v0.2.1/SiteDock-Setup-0.2.1-x64.exe",
-              "sizeBytes": 3884683,
-              "sha256": "926af14534179df044a6f9cc857d0aa545d1a346aa37e2f01aaaa28fba5a3404",
+              "fileName": "SiteDock-Setup-0.2.2-x64.exe",
+              "url": "https://github.com/conquERROR76/SiteDock/releases/download/v0.2.2/SiteDock-Setup-0.2.2-x64.exe",
+              "sizeBytes": 3881375,
+              "sha256": "cc3510f19325e5c73f04ff4506237594913f7106e48ad5e61a566450b83e70e1",
               "official": true
             },
             {
@@ -309,27 +305,23 @@
               },
               "packageType": "portable",
               "fileName": "SiteDock.exe",
-              "url": "https://github.com/conquERROR76/SiteDock/releases/download/v0.2.1/SiteDock.exe",
-              "sizeBytes": 15202816,
-              "sha256": "61074342d0dab0ffdb1ce8dc5191f57e2221a4971843abbfd68feae0ced980a1",
+              "url": "https://github.com/conquERROR76/SiteDock/releases/download/v0.2.2/SiteDock.exe",
+              "sizeBytes": 15140864,
+              "sha256": "5998553e2ed81315066c9824a77dec672854076356b18f9ddd18b63712e1380b",
               "official": true
             }
           ]
         },
         {
           "platform": "android",
-          "version": "0.2.1",
+          "version": "0.2.2",
           "channel": "stable",
-          "sizeBytes": 65038687,
-          "publishedAt": "2026-12-29T05:47:58Z",
-          "releaseUrl": "https://github.com/conquERROR76/SiteDock/releases/tag/v0.2.1",
+          "sizeBytes": 33028295,
+          "publishedAt": "2027-01-02T07:53:36Z",
+          "releaseUrl": "https://github.com/conquERROR76/SiteDock/releases/tag/v0.2.2",
           "changelog": {
-            "tr": [
-              "Android APK sürümü v0.2.1 yayınlandı."
-            ],
-            "en": [
-              "Android APK release v0.2.1 published."
-            ]
+            "tr": ["Android APK sürümü v0.2.2 yayınlandı."],
+            "en": ["Android APK release v0.2.2 published."]
           },
           "requirements": {
             "tr": "Android 8.0 ve üzeri.",
@@ -345,10 +337,10 @@
                 "en": "Android APK"
               },
               "packageType": "apk",
-              "fileName": "SiteDock-0.2.1-android.apk",
-              "url": "https://github.com/conquERROR76/SiteDock/releases/download/v0.2.1/SiteDock-0.2.1-android.apk",
-              "sizeBytes": 65038687,
-              "sha256": "b3b2a674d70a102bd053c6a7ea00bd39ba770b55bb95848124be20887398fab9",
+              "fileName": "SiteDock-0.2.2-android.apk",
+              "url": "https://github.com/conquERROR76/SiteDock/releases/download/v0.2.2/SiteDock-0.2.2-android.apk",
+              "sizeBytes": 33028295,
+              "sha256": "b086d4899ee0d3a404fe1b06d308a66ccd49fe6146c31a6cff150fd5b9b91aa9",
               "official": true
             }
           ]
@@ -392,18 +384,14 @@
       "platforms": [
         {
           "platform": "windows",
-          "version": "0.2.0",
+          "version": "0.2.1",
           "channel": "stable",
-          "sizeBytes": 3401612,
-          "publishedAt": "2026-12-27T02:31:39Z",
-          "releaseUrl": "https://github.com/conquERROR76/WireGrab/releases/tag/v0.2.0",
+          "sizeBytes": 3398914,
+          "publishedAt": "2027-01-02T07:56:12Z",
+          "releaseUrl": "https://github.com/conquERROR76/WireGrab/releases/tag/v0.2.1",
           "changelog": {
-            "tr": [
-              "Windows kurulum paketi, taşınabilir .exe ve tarayıcı eklentisi paketi eklendi."
-            ],
-            "en": [
-              "Added Windows installer, portable .exe, and browser extension archive."
-            ]
+            "tr": ["Windows kurulum paketi, taşınabilir .exe ve tarayıcı eklentisi paketi eklendi."],
+            "en": ["Added Windows installer, portable .exe, and browser extension archive."]
           },
           "requirements": {
             "tr": "Windows 10 / 11 (64-bit) ve WebView2.",
@@ -422,10 +410,10 @@
                 "en": "Windows Installer (x64 Setup)"
               },
               "packageType": "installer",
-              "fileName": "WireGrab-Setup-0.2.0-x64.exe",
-              "url": "https://github.com/conquERROR76/WireGrab/releases/download/v0.2.0/WireGrab-Setup-0.2.0-x64.exe",
-              "sizeBytes": 3401612,
-              "sha256": "d08086689fdb4693ca5de9c43b7e0d21614e1f7e0b83eaf26dcae6e82e0f3047",
+              "fileName": "WireGrab-Setup-0.2.1-x64.exe",
+              "url": "https://github.com/conquERROR76/WireGrab/releases/download/v0.2.1/WireGrab-Setup-0.2.1-x64.exe",
+              "sizeBytes": 3398914,
+              "sha256": "e73ceb2bb3bec867d65a60997ce82753b2fcf63a3356eb526fb260caa6cd3b5c",
               "official": true
             },
             {
@@ -436,9 +424,9 @@
               },
               "packageType": "portable",
               "fileName": "WireGrab-Windows-x64.exe",
-              "url": "https://github.com/conquERROR76/WireGrab/releases/download/v0.2.0/WireGrab-Windows-x64.exe",
-              "sizeBytes": 14061568,
-              "sha256": "7ec73dcc1bcc95807624efdea20677aec6c8ca0cc971674909ac3d0ca145288c",
+              "url": "https://github.com/conquERROR76/WireGrab/releases/download/v0.2.1/WireGrab-Windows-x64.exe",
+              "sizeBytes": 14051328,
+              "sha256": "1f0227afef15fe75f7fe804ac9be76f0052fe903ae80c7b7bc71096845a0dfdc",
               "official": true
             },
             {
@@ -448,28 +436,24 @@
                 "en": "Browser Extension (.zip)"
               },
               "packageType": "extension",
-              "fileName": "WireGrab-Browser-Extension-v0.2.0.zip",
-              "url": "https://github.com/conquERROR76/WireGrab/releases/download/v0.2.0/WireGrab-Browser-Extension-v0.2.0.zip",
-              "sizeBytes": 107739,
-              "sha256": "3b23600c5f1a35ff1336dd882d033b73ae21221287c23b14c8afc3e3920991cc",
+              "fileName": "WireGrab-Browser-Extension-v0.2.1.zip",
+              "url": "https://github.com/conquERROR76/WireGrab/releases/download/v0.2.1/WireGrab-Browser-Extension-v0.2.1.zip",
+              "sizeBytes": 107744,
+              "sha256": "150bada6626ad6fe50348b32299a7248d99a00cc621e2b6c5c71e8bf716b6473",
               "official": true
             }
           ]
         },
         {
           "platform": "android",
-          "version": "0.2.0",
+          "version": "0.2.1",
           "channel": "stable",
-          "sizeBytes": 17495983,
-          "publishedAt": "2026-12-27T02:31:39Z",
-          "releaseUrl": "https://github.com/conquERROR76/WireGrab/releases/tag/v0.2.0",
+          "sizeBytes": 17491887,
+          "publishedAt": "2027-01-02T07:56:12Z",
+          "releaseUrl": "https://github.com/conquERROR76/WireGrab/releases/tag/v0.2.1",
           "changelog": {
-            "tr": [
-              "Android arm64 APK sürümü yayınlandı."
-            ],
-            "en": [
-              "Android arm64 APK release published."
-            ]
+            "tr": ["Android arm64 APK sürümü yayınlandı."],
+            "en": ["Android arm64 APK release published."]
           },
           "requirements": {
             "tr": "Android 8.0+ (arm64-v8a).",
@@ -486,9 +470,9 @@
               },
               "packageType": "apk",
               "fileName": "WireGrab-Android-arm64.apk",
-              "url": "https://github.com/conquERROR76/WireGrab/releases/download/v0.2.0/WireGrab-Android-arm64.apk",
-              "sizeBytes": 17495983,
-              "sha256": "67d24076d67a943e1a00586e06c8716a783d2f7767db267aa07005977ff02567",
+              "url": "https://github.com/conquERROR76/WireGrab/releases/download/v0.2.1/WireGrab-Android-arm64.apk",
+              "sizeBytes": 17491887,
+              "sha256": "ea1f528b675633c381ba53b01b6d541b5f43add0f690335175b506df472f149e",
               "official": true
             }
           ]
@@ -532,18 +516,18 @@
       "platforms": [
         {
           "platform": "windows",
-          "version": "1.1.0",
+          "version": "1.2.1",
           "channel": "stable",
-          "sizeBytes": 6957459,
-          "publishedAt": "2026-12-29T20:33:17Z",
-          "releaseUrl": "https://github.com/conquERROR76/sieve/releases/tag/v1.1.0",
+          "sizeBytes": 7147092,
+          "publishedAt": "2027-01-02T07:53:41Z",
+          "releaseUrl": "https://github.com/conquERROR76/sieve/releases/tag/v1.2.1",
           "changelog": {
             "tr": [
-              "Sürücüsüz Windows kurulum paketi (SieveSetup-v1.1.0.exe).",
+              "Sürücüsüz Windows kurulum paketi (SieveSetup-v1.2.1.exe).",
               "Şifreli DNS, 27 DNS hız testi, reklam engelleyici ve uçtan uca şifreli Sanal LAN."
             ],
             "en": [
-              "Driverless Windows installer (SieveSetup-v1.1.0.exe).",
+              "Driverless Windows installer (SieveSetup-v1.2.1.exe).",
               "Encrypted DNS, 27-server DNS benchmark, ad blocker, and end-to-end encrypted Virtual LAN."
             ]
           },
@@ -564,28 +548,24 @@
                 "en": "Windows Installer (.exe)"
               },
               "packageType": "installer",
-              "fileName": "SieveSetup-v1.1.0.exe",
-              "url": "https://github.com/conquERROR76/sieve/releases/download/v1.1.0/SieveSetup-v1.1.0.exe",
-              "sizeBytes": 6957459,
-              "sha256": "d1e99370f9d9f6b051ac929215ad70e0dcd316ebea581e9f3ea5b2f408e22ff3",
+              "fileName": "SieveSetup-v1.2.1.exe",
+              "url": "https://github.com/conquERROR76/sieve/releases/download/v1.2.1/SieveSetup-v1.2.1.exe",
+              "sizeBytes": 7147092,
+              "sha256": "4d058cb448e2f795031b3e772cfd4bd595a69acd964a4c858f30f88c8fa939cb",
               "official": true
             }
           ]
         },
         {
           "platform": "android",
-          "version": "1.1.0",
+          "version": "1.2.1",
           "channel": "stable",
-          "sizeBytes": 24578804,
-          "publishedAt": "2026-12-29T20:33:17Z",
-          "releaseUrl": "https://github.com/conquERROR76/sieve/releases/tag/v1.1.0",
+          "sizeBytes": 24681541,
+          "publishedAt": "2027-01-02T07:53:41Z",
+          "releaseUrl": "https://github.com/conquERROR76/sieve/releases/tag/v1.2.1",
           "changelog": {
-            "tr": [
-              "Android NetTools v1.1.0 APK ve SHA-256 doğrulama özeti."
-            ],
-            "en": [
-              "Android NetTools v1.1.0 APK with SHA-256 verification checksum."
-            ]
+            "tr": ["Android NetTools v1.2.1 APK ve SHA-256 doğrulama özeti."],
+            "en": ["Android NetTools v1.2.1 APK with SHA-256 verification checksum."]
           },
           "requirements": {
             "tr": "Android 9.0 ve üzeri.",
@@ -597,14 +577,14 @@
             {
               "id": "sieve-android-apk",
               "label": {
-                "tr": "Android APK (v1.1.0)",
-                "en": "Android APK (v1.1.0)"
+                "tr": "Android APK (v1.2.1)",
+                "en": "Android APK (v1.2.1)"
               },
               "packageType": "apk",
-              "fileName": "Sieve-NetTools-v1.1.0.apk",
-              "url": "https://github.com/conquERROR76/sieve/releases/download/v1.1.0/Sieve-NetTools-v1.1.0.apk",
-              "sizeBytes": 24578804,
-              "sha256": "d654f648b43196f5c982ed98963f51da84fe7c5a7a04f7f4c481dbd572b38307",
+              "fileName": "Sieve-NetTools-v1.2.1.apk",
+              "url": "https://github.com/conquERROR76/sieve/releases/download/v1.2.1/Sieve-NetTools-v1.2.1.apk",
+              "sizeBytes": 24681541,
+              "sha256": "83da05ce0c1f40a5add8688b15960e84e4c0de13bdf26cdd6544957f8d03c6ba",
               "official": true
             }
           ]
@@ -713,12 +693,8 @@
           "publishedAt": null,
           "releaseUrl": null,
           "changelog": {
-            "tr": [
-              "Keşif sürümü (0.2): Kemer etabı, otomatik kopilot çağrıları ve çoklu kamera açıları."
-            ],
-            "en": [
-              "Discovery build (0.2): Kemer stage, automatic co-driver pace notes, and multiple camera angles."
-            ]
+            "tr": ["Keşif sürümü (0.2): Kemer etabı, otomatik kopilot çağrıları ve çoklu kamera açıları."],
+            "en": ["Discovery build (0.2): Kemer stage, automatic co-driver pace notes, and multiple camera angles."]
           },
           "requirements": {
             "tr": "Windows 10 / 11 (64-bit), Vulkan / Direct3D 12 destekli GPU.",
@@ -758,12 +734,8 @@
           "publishedAt": null,
           "releaseUrl": null,
           "changelog": {
-            "tr": [
-              "Android test paketi (Anatolia-02.apk) yerel derleme aşamasında."
-            ],
-            "en": [
-              "Android test package (Anatolia-02.apk) currently in local build stage."
-            ]
+            "tr": ["Android test paketi (Anatolia-02.apk) yerel derleme aşamasında."],
+            "en": ["Android test package (Anatolia-02.apk) currently in local build stage."]
           },
           "requirements": {
             "tr": "Android 9.0+ ve Vulkan destekli cihaz.",
@@ -905,11 +877,11 @@
       "platforms": [
         {
           "platform": "windows",
-          "version": "0.0.5",
+          "version": "0.0.10",
           "channel": "stable",
-          "sizeBytes": 1362107,
-          "publishedAt": "2026-12-29T21:14:53Z",
-          "releaseUrl": "https://github.com/conquERROR76/V-Control/releases/tag/v0.0.5",
+          "sizeBytes": 3164141,
+          "publishedAt": "2027-01-02T07:55:43Z",
+          "releaseUrl": "https://github.com/conquERROR76/V-Control/releases/tag/v0.0.10",
           "changelog": {
             "tr": [
               "UnbloatHP evrensel HP servis yöneticisi, anlık görüntü (Snapshot) ve tek tıkla Rollback.",
@@ -933,14 +905,14 @@
             {
               "id": "v-control-win-zip",
               "label": {
-                "tr": "Windows Arşiv / Taşınabilir (.zip)",
-                "en": "Windows Archive / Portable (.zip)"
+                "tr": "Windows Kurulum (x64 Setup)",
+                "en": "Windows Installer (x64 Setup)"
               },
-              "packageType": "portable",
-              "fileName": "V-Control-v0.0.5-windows-x64.zip",
-              "url": "https://github.com/conquERROR76/V-Control/releases/download/v0.0.5/V-Control-v0.0.5-windows-x64.zip",
-              "sizeBytes": 1362107,
-              "sha256": "26374995a9c148c44d76487b3192bce1660c84f61e32f2a51a80de0e0adc42f8",
+              "packageType": "installer",
+              "fileName": "V-Control-v0.0.10-Setup.exe",
+              "url": "https://github.com/conquERROR76/V-Control/releases/download/v0.0.10/V-Control-v0.0.10-Setup.exe",
+              "sizeBytes": 3164141,
+              "sha256": "6c13fee965069e144f36b1b4f194e3302cb4fb856ed6f230684db334ff5f0222",
               "official": true
             }
           ]
@@ -1085,11 +1057,11 @@
       "platforms": [
         {
           "platform": "windows",
-          "version": "1.0.0",
+          "version": "1.0.1",
           "channel": "stable",
-          "sizeBytes": 133138341,
-          "publishedAt": "2026-12-30T01:59:36Z",
-          "releaseUrl": "https://github.com/conquERROR76/addslide-releases/releases/tag/v1.0.0",
+          "sizeBytes": 133140882,
+          "publishedAt": "2026-12-30T11:48:37Z",
+          "releaseUrl": "https://github.com/conquERROR76/addslide-releases/releases/tag/v1.0.1",
           "changelog": {
             "tr": [
               "Grup Slaytı Modu (8 telefona kadar), Evrensel Kodek Motoru ve 444 üniversite teması.",
@@ -1117,10 +1089,10 @@
                 "en": "Windows Installer (.exe)"
               },
               "packageType": "installer",
-              "fileName": "AddSlide-1.0.0-Setup.exe",
-              "url": "https://github.com/conquERROR76/addslide-releases/releases/download/v1.0.0/AddSlide-1.0.0-Setup.exe",
-              "sizeBytes": 133138341,
-              "sha256": "80cd9d49162442064f48bf5c916f47d18fec7a29938c80620a6517ba6bd45c53",
+              "fileName": "AddSlide-1.0.1-Setup.exe",
+              "url": "https://github.com/conquERROR76/addslide-releases/releases/download/v1.0.1/AddSlide-1.0.1-Setup.exe",
+              "sizeBytes": 133140882,
+              "sha256": "dedee7c85b93fb1406a02e6521182beeb37c8a72bd9880e3abae9ff9cc795527",
               "official": true
             },
             {
@@ -1130,29 +1102,29 @@
                 "en": "Windows Portable (.exe)"
               },
               "packageType": "portable",
-              "fileName": "AddSlide-1.0.0-Portable.exe",
-              "url": "https://github.com/conquERROR76/addslide-releases/releases/download/v1.0.0/AddSlide-1.0.0-Portable.exe",
-              "sizeBytes": 121721472,
-              "sha256": "ac59578561e739183e75dacfb9913bae5752c9c251643a63d97b3027be45dc12",
+              "fileName": "AddSlide-1.0.1-Portable.exe",
+              "url": "https://github.com/conquERROR76/addslide-releases/releases/download/v1.0.1/AddSlide-1.0.1-Portable.exe",
+              "sizeBytes": 121724442,
+              "sha256": "e656702f04310a8dafa2c69841e5c06d6457416ceb6c869ef6ee63379db44e19",
               "official": true
             }
           ]
         },
         {
           "platform": "android",
-          "version": "1.0.0",
+          "version": "1.0.1",
           "channel": "stable",
-          "sizeBytes": 74799509,
-          "publishedAt": "2026-12-30T01:59:36Z",
-          "releaseUrl": "https://github.com/conquERROR76/addslide-releases/releases/tag/v1.0.0",
+          "sizeBytes": 74815893,
+          "publishedAt": "2026-12-30T11:48:37Z",
+          "releaseUrl": "https://github.com/conquERROR76/addslide-releases/releases/tag/v1.0.1",
           "changelog": {
             "tr": [
               "Dahili QR tarayıcı, sunum kumandası, ders tahtası, belge tarama ve 20 dil desteği.",
-              "Android APK sürümü (AddSlide-v1.0.0.apk)."
+              "Android APK sürümü (AddSlide-v1.0.1.apk)."
             ],
             "en": [
               "Built-in QR scanner, presentation remote, teaching board, document scan, and 20 languages.",
-              "Android APK release (AddSlide-v1.0.0.apk)."
+              "Android APK release (AddSlide-v1.0.1.apk)."
             ]
           },
           "requirements": {
@@ -1165,14 +1137,14 @@
             {
               "id": "addslide-android-apk",
               "label": {
-                "tr": "Android APK (AddSlide-v1.0.0.apk)",
-                "en": "Android APK (AddSlide-v1.0.0.apk)"
+                "tr": "Android APK (AddSlide-v1.0.1.apk)",
+                "en": "Android APK (AddSlide-v1.0.1.apk)"
               },
               "packageType": "apk",
-              "fileName": "AddSlide-v1.0.0.apk",
-              "url": "https://github.com/conquERROR76/addslide-releases/releases/download/v1.0.0/AddSlide-v1.0.0.apk",
-              "sizeBytes": 74799509,
-              "sha256": "074bbb6a2107d9b1508b21d006af07ed0ba1b9af0f31646eef15618b91061cb1",
+              "fileName": "AddSlide-v1.0.1.apk",
+              "url": "https://github.com/conquERROR76/addslide-releases/releases/download/v1.0.1/AddSlide-v1.0.1.apk",
+              "sizeBytes": 74815893,
+              "sha256": "6e8dfee73d0ce7bc36be455d0999a127aeb54124db2458318c0cd8bdd4adb646",
               "official": true
             }
           ]

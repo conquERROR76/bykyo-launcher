@@ -60,8 +60,8 @@ describe('PC vs Mobile version differences, missing links, and platform fallback
     const winRelease = getPlatformRelease(sieve, 'windows')!;
     const androidRelease = getPlatformRelease(sieve, 'android')!;
 
-    expect(winRelease.version).toBe('1.1.0');
-    expect(androidRelease.version).toBe('1.1.0');
+    expect(winRelease.version).toBe('1.2.1');
+    expect(androidRelease.version).toBe('1.2.1');
 
     // Simulate diverging PC vs Mobile versions and verify independent resolution
     winRelease.version = '1.0.0';
@@ -116,13 +116,13 @@ describe('PC vs Mobile version differences, missing links, and platform fallback
     const updateAction = resolveAppAction(sitedock, 'windows', outdatedInstalled);
     expect(updateAction.kind).toBe('update');
     expect(updateAction.installedVersion).toBe('0.1.5');
-    expect(updateAction.latestVersion).toBe('0.2.1');
+    expect(updateAction.latestVersion).toBe('0.2.2');
 
     const currentInstalled: Record<string, InstalledAppRecord> = {
       sitedock: {
         appId: 'sitedock',
         platform: 'windows',
-        installedVersion: '0.2.1',
+        installedVersion: '0.2.2',
         executablePath: 'C:\\Apps\\SiteDock\\SiteDock.exe',
         installSource: 'managed',
       },
