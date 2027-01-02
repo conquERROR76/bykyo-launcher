@@ -7,20 +7,20 @@
 **Clawd, oyunlar, uygulamalar ve yapay zekâ araçlarını PC ve telefonda tek doğrulanmış katalogda toplar.**  
 *One verified catalog for Clawd, games, apps, and AI tools across Windows, Android, and Web.*
 
-[![Release](https://img.shields.io/badge/Release-v0.2.0-FFDD00?style=for-the-badge&labelColor=0D0D0F)](https://github.com/conquERROR76/bykyo-launcher/releases/tag/v0.2.0)
+[![Release](https://img.shields.io/badge/Release-v0.2.1-FFDD00?style=for-the-badge&labelColor=0D0D0F)](https://github.com/conquERROR76/bykyo-launcher/releases/tag/v0.2.1)
 [![Brand](https://img.shields.io/badge/bykyo-Brand%20Theme-FFDD00?style=for-the-badge&labelColor=18181D)](assets/brand/BRAND.md)
 [![Language](https://img.shields.io/badge/Language-TR%20%7C%20EN-F5F5F7?style=for-the-badge&labelColor=0D0D0F)](#ozellikler)
 [![License](https://img.shields.io/badge/License-MIT-18181D?style=for-the-badge&labelColor=0D0D0F)](LICENSE)
 
-[![Windows](https://img.shields.io/badge/Windows-Setup%20%2B%20Portable-0D0D0F?style=for-the-badge&logo=windows&logoColor=FFDD00)](https://github.com/conquERROR76/bykyo-launcher/releases/tag/v0.2.0)
-[![Android](https://img.shields.io/badge/Android-APK%20%2B%20PWA-0D0D0F?style=for-the-badge&logo=android&logoColor=FFDD00)](https://github.com/conquERROR76/bykyo-launcher/releases/tag/v0.2.0)
+[![Windows](https://img.shields.io/badge/Windows-Setup%20%2B%20Portable-0D0D0F?style=for-the-badge&logo=windows&logoColor=FFDD00)](https://github.com/conquERROR76/bykyo-launcher/releases/tag/v0.2.1)
+[![Android](https://img.shields.io/badge/Android-APK%20%2B%20PWA-0D0D0F?style=for-the-badge&logo=android&logoColor=FFDD00)](https://github.com/conquERROR76/bykyo-launcher/releases/tag/v0.2.1)
 [![Tauri](https://img.shields.io/badge/Tauri%20v2-Rust-18181D?style=for-the-badge&logo=tauri&logoColor=FFDD00)](desktop/src-tauri/Cargo.toml)
 [![React](https://img.shields.io/badge/React%2019-Vite%20%2B%20TS-18181D?style=for-the-badge&logo=react&logoColor=FFDD00)](web/vite.config.ts)
 
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Destek%20Ol-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=0D0D0F)](https://buymeacoffee.com/bykyo)
 [![GitHub Issues](https://img.shields.io/badge/GitHub-Öneri%20%2F%20Feedback-18181D?style=for-the-badge&logo=github&logoColor=FFDD00)](https://github.com/conquERROR76/bykyo-launcher/issues)
 
-[Özellikler](#ozellikler) · [Mimari](#mimari) · [Kurulum & Geliştirme](#kurulum-ve-gelistirme) · [Yayın Paketleri (v0.2.0)](https://github.com/conquERROR76/bykyo-launcher/releases/tag/v0.2.0) · [Dokümanlar](PROJECT_SPEC.md)
+[Özellikler](#ozellikler) · [Mimari](#mimari) · [Kurulum & Geliştirme](#kurulum-ve-gelistirme) · [Yayın Paketleri (v0.2.1)](https://github.com/conquERROR76/bykyo-launcher/releases/tag/v0.2.1) · [Dokümanlar](PROJECT_SPEC.md)
 
 </div>
 

@@ -1,7 +1,7 @@
 {
   "name": "bykyo-launcher",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "bykyo. launcher — Clawd, oyunlar, uygulamalar ve yapay zekâ araçlarını PC ve telefonda tek katalogda toplar.",
   "type": "module",
   "scripts": {

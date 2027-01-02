@@ -42,7 +42,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ t, catalogGeneratedAt }) =
         <div className="detail-grid">
           <div className="metric-box">
             <div className="metric-label">{t.about.versionLabel}</div>
-            <div className="metric-value">v0.2.0</div>
+            <div className="metric-value">v0.2.1</div>
           </div>
           <div className="metric-box">
             <div className="metric-label">{t.about.runtimeLabel}</div>
